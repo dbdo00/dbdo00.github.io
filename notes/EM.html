@@ -51,7 +51,7 @@
 <p><span class="math inline">$N_k = \sum_i \gamma_{ik}$</span> 是 &quot;所有<span class="math inline">$x_i$</span> 在第<span class="math inline">$k$</span> 堆的可能性之和&quot;。如果变成硬标签就是第k堆的数量，那样的标签要么是0要么是1.</p>
 <p>更新的目标是<br />
 <div class="math inline">$$\arg \max_{\mu_k, \sigma^2_k} \mathbb E[\log(p(Z_i=k)]= \arg \max_{\mu_k,\ \sigma^2_k} \sum_{i,\ k} \gamma_{ik} \left [ \log(\pi_k) + \log\left(N(x_i; \mu_k, \sigma^2_k)\right) \right]$$</div><br />
-我说不清这个目标是什么意思。看起来好像是把软标签当成Z的分布，最大化 <span class="math inline">$\rm prior * likelihood$</span> .</p>
+我说不清这个目标是什么意思。看起来好像是把软标签当成Z的分布，在这个分布下，最大化 <span class="math inline">$\rm prior * likelihood$</span> 的期望.</p>
 <p>总之, 设<span class="math inline">$N$</span> 是中心的总数，<span class="math inline">$N_j = \sum_i \gamma_{ij}$</span>, 对目标求导数等于0 以后得到</p>
 <p><span class="math inline">$\mu_j^{\rm updated}  =\frac{1}{\hat N_j} \sum_i \gamma_{ij} x_i$</span><br />
 <span class="math inline">$(\sigma^2_j)^{\rm new} =\frac{1}{\hat N_j} \sum_i \gamma_{ij} (x - \mu_j^{\rm updated})^2$</span><br />
