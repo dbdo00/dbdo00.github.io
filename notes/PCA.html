@@ -44,7 +44,7 @@
        mastodon account names as an email address, so I have to put this utter
        bullshit here -->
     <!--email_off-->
-    <div class="time"><em>last updated: Dec 09, 2026</em></div>
+    <div class="time"><em>last updated: Dec 10, 2026</em></div>
     <p>第一步是 每个特征减去<em>该特征的平均值</em>。<br />
 样本矩阵的每一行是样本（不同特征的值）。<br />
 对应地，每一列是，对同一个特征，每个样本的值。</p>
@@ -56,7 +56,7 @@
 然后对PC1, ..PCk 投影<span class="math inline">$\bar x_1$</span> 和<span class="math inline">$\bar x_2$</span> . 最后再加上<span class="math inline">$\bar x$</span> 就是<em>重建</em> 的<span class="math inline">$\hat x_1$</span> 和<span class="math inline">$\hat x_2$</span> .</p>
 <p>SVD. pca 可以对一个样本数据中心化，再投影以后加上平均来重建。<br />
 这样会有一个最小化的误差。<br />
-另一种做法是对一个矩阵<span class="math inline">$X\in \mathbb R^{m\times n}$</span> 找到<span class="math inline">$X_r \in \mathbb R^{m\times r}$</span>  ，<span class="math inline">$r < n$</span>, 让<span class="math inline">$\|X- X_r\|_F^2$</span> 最小（减法中后者缺的列补成0， <span class="math inline">$\|\|_F^2$</span> 是矩阵每一个entry 平方的和）。<br />
+另一种做法是对一个矩阵<span class="math inline">$X\in \mathbb R^{m\times n}$</span> 找到<span class="math inline">$X_r \in \mathbb R^{m\times r}$</span>  ，<span class="math inline">$r < n$</span>,  使得 <span class="math inline">$\|X- X_r\|_F^2$</span> 最小（减法中后者缺的列补成0， <span class="math inline">$\|\|_F^2$</span> 是矩阵每一个entry 平方的和）。<br />
 SVD分解能把<span class="math inline">$X$</span> 写成<span class="math inline">$X=UDV^\top$</span> 其中<span class="math inline">$U^\top U=I$</span> , 而<span class="math inline">$D$</span> 是对角矩阵。<br />
 所以<span class="math inline">$X^\top X = VD^\top U^\top U D V^\top= VD^2 V^\top$</span> .<br />
 这里<span class="math inline">$D^2$</span> 依然是一个对角矩阵。<br />

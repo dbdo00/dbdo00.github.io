@@ -3,30 +3,17 @@
   <title>dbdo notes</title>
   <id>https://dbdo00.github.io/notes</id>
   <link href="https://dbdo00.github.io/notes/atom.xml" rel="self" />
-  <updated>2026-12-09T15:52:33.203225Z</updated>
+  <updated>2026-12-10T10:36:52.246083Z</updated>
   <generator uri="https://github.com/llimllib/obsidian_notes/" version="1.0">
     Obsidian Notes
   </generator>
   <author><name>dbdo</name></author>
   <entry>
-    <id>https://dbdo00.github.io/notes/SVM.html</id>
-    <link type="text/html" href="https://dbdo00.github.io/notes/SVM.html" />
-    <title>SVM</title>
-    <published>2026-12-09T15:52:08Z</published>
-    <updated>2026-12-09T15:52:08Z</updated>
-    <content type="html">&lt;p&gt;Scaling &lt;span class=&quot;math inline&quot;&gt;$\bm w$&lt;/span&gt; changes margin gap:&lt;br /&gt;
-margin gap:  &lt;span class=&quot;math inline&quot;&gt;$\frac{2}{\|w\|}$&lt;/span&gt;&lt;br /&gt;
-Scaling &lt;span class=&quot;math inline&quot;&gt;$\bm \lambda$&lt;/span&gt; will scale the gap by &lt;span class=&quot;math inline&quot;&gt;$1/\lambda$&lt;/span&gt;.&lt;/p&gt;
-&lt;p&gt;Scaling &lt;span class=&quot;math inline&quot;&gt;$\bm b, \bm w$&lt;/span&gt;  simutaneously does not change  sample&#x27;s geometric distance.&lt;br /&gt;
-geometric distance &lt;span class=&quot;math inline&quot;&gt;$\frac{\bm w ^\top \bm x +\bm b}{\|\bm w\|}$&lt;/span&gt;.&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
     <id>https://dbdo00.github.io/notes/PCA.html</id>
     <link type="text/html" href="https://dbdo00.github.io/notes/PCA.html" />
     <title>PCA</title>
     <published>2026-12-09T15:52:08Z</published>
-    <updated>2026-12-09T15:52:08Z</updated>
+    <updated>2026-12-10T10:31:25Z</updated>
     <content type="html">&lt;p&gt;第一步是 每个特征减去&lt;em&gt;该特征的平均值&lt;/em&gt;。&lt;br /&gt;
 样本矩阵的每一行是样本（不同特征的值）。&lt;br /&gt;
 对应地，每一列是，对同一个特征，每个样本的值。&lt;/p&gt;
@@ -38,7 +25,7 @@ geometric distance &lt;span class=&quot;math inline&quot;&gt;$\frac{\bm w ^\top 
 然后对PC1, ..PCk 投影&lt;span class=&quot;math inline&quot;&gt;$\bar x_1$&lt;/span&gt; 和&lt;span class=&quot;math inline&quot;&gt;$\bar x_2$&lt;/span&gt; . 最后再加上&lt;span class=&quot;math inline&quot;&gt;$\bar x$&lt;/span&gt; 就是&lt;em&gt;重建&lt;/em&gt; 的&lt;span class=&quot;math inline&quot;&gt;$\hat x_1$&lt;/span&gt; 和&lt;span class=&quot;math inline&quot;&gt;$\hat x_2$&lt;/span&gt; .&lt;/p&gt;
 &lt;p&gt;SVD. pca 可以对一个样本数据中心化，再投影以后加上平均来重建。&lt;br /&gt;
 这样会有一个最小化的误差。&lt;br /&gt;
-另一种做法是对一个矩阵&lt;span class=&quot;math inline&quot;&gt;$X\in \mathbb R^{m\times n}$&lt;/span&gt; 找到&lt;span class=&quot;math inline&quot;&gt;$X_r \in \mathbb R^{m\times r}$&lt;/span&gt;  ，&lt;span class=&quot;math inline&quot;&gt;$r &lt; n$&lt;/span&gt;, 让&lt;span class=&quot;math inline&quot;&gt;$\|X- X_r\|_F^2$&lt;/span&gt; 最小（减法中后者缺的列补成0， &lt;span class=&quot;math inline&quot;&gt;$\|\|_F^2$&lt;/span&gt; 是矩阵每一个entry 平方的和）。&lt;br /&gt;
+另一种做法是对一个矩阵&lt;span class=&quot;math inline&quot;&gt;$X\in \mathbb R^{m\times n}$&lt;/span&gt; 找到&lt;span class=&quot;math inline&quot;&gt;$X_r \in \mathbb R^{m\times r}$&lt;/span&gt;  ，&lt;span class=&quot;math inline&quot;&gt;$r &lt; n$&lt;/span&gt;,  使得 &lt;span class=&quot;math inline&quot;&gt;$\|X- X_r\|_F^2$&lt;/span&gt; 最小（减法中后者缺的列补成0， &lt;span class=&quot;math inline&quot;&gt;$\|\|_F^2$&lt;/span&gt; 是矩阵每一个entry 平方的和）。&lt;br /&gt;
 SVD分解能把&lt;span class=&quot;math inline&quot;&gt;$X$&lt;/span&gt; 写成&lt;span class=&quot;math inline&quot;&gt;$X=UDV^\top$&lt;/span&gt; 其中&lt;span class=&quot;math inline&quot;&gt;$U^\top U=I$&lt;/span&gt; , 而&lt;span class=&quot;math inline&quot;&gt;$D$&lt;/span&gt; 是对角矩阵。&lt;br /&gt;
 所以&lt;span class=&quot;math inline&quot;&gt;$X^\top X = VD^\top U^\top U D V^\top= VD^2 V^\top$&lt;/span&gt; .&lt;br /&gt;
 这里&lt;span class=&quot;math inline&quot;&gt;$D^2$&lt;/span&gt; 依然是一个对角矩阵。&lt;br /&gt;
@@ -50,6 +37,38 @@ SVD分解能把&lt;span class=&quot;math inline&quot;&gt;$X$&lt;/span&gt; 写成
 Eckart–Young theorem 说让&lt;span class=&quot;math inline&quot;&gt;$\|X- X_r\|_F^2$&lt;/span&gt; 的最小值是&lt;span class=&quot;math inline&quot;&gt;$\sum_{j&gt;k} s^2_j$&lt;/span&gt;  。所以&lt;span class=&quot;math inline&quot;&gt;$\sum_{j&gt;k}\lambda^2_j$&lt;/span&gt; 是&lt;span class=&quot;math inline&quot;&gt;$\sum_{j&gt;k} s^2_j$&lt;/span&gt;  &lt;strong&gt;平均到n个样本&lt;/strong&gt;。&lt;/p&gt;
 &lt;p&gt;如果计算EVR 可以用&lt;span class=&quot;math inline&quot;&gt;$(\lambda_1 + \ldots + \lambda_r)/(\sum \lambda_j)$&lt;/span&gt;.  这个比率和用&lt;span class=&quot;math inline&quot;&gt;$s_j^2$&lt;/span&gt; 计算是一样的。&lt;/p&gt;
 &lt;p&gt;注意&lt;span class=&quot;math inline&quot;&gt;$X^\top X$&lt;/span&gt; 是&lt;span class=&quot;math inline&quot;&gt;$D^2$&lt;/span&gt; 对角线上的&lt;span class=&quot;math inline&quot;&gt;$s_j^2$&lt;/span&gt;,  不是&lt;span class=&quot;math inline&quot;&gt;$D$&lt;/span&gt; 的对角线上的&lt;span class=&quot;math inline&quot;&gt;$s_j$&lt;/span&gt;.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/notes/EM.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/notes/EM.html" />
+    <title>EM</title>
+    <published>2026-12-10T10:31:25Z</published>
+    <updated>2026-12-10T10:31:25Z</updated>
+    <content type="html">&lt;p&gt;&lt;strong&gt;E-step&lt;/strong&gt; 计算每个数据点&lt;span class=&quot;math inline&quot;&gt;$x_i$&lt;/span&gt; 属于cluster k 的概率 &lt;span class=&quot;math inline&quot;&gt;$\gamma_{ik}$&lt;/span&gt; . 这是对隐藏变量&lt;span class=&quot;math inline&quot;&gt;$Z_i$&lt;/span&gt; (&lt;span class=&quot;math inline&quot;&gt;$x_i$&lt;/span&gt; 在的堆) 的&lt;em&gt;猜测&lt;/em&gt;。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;M-step&lt;/strong&gt; 假如&lt;span class=&quot;math inline&quot;&gt;$Z_i$&lt;/span&gt; 是确定的，&lt;span class=&quot;math inline&quot;&gt;$P(Z_i=k)$&lt;/span&gt; 只有0或者1 的结果。&lt;/p&gt;
+&lt;p&gt;&lt;span class=&quot;math inline&quot;&gt;$\gamma_{ik} \in [0,1]$&lt;/span&gt; 给出软的标签，&amp;quot;&lt;span class=&quot;math inline&quot;&gt;$x_i$&lt;/span&gt; 在第&lt;span class=&quot;math inline&quot;&gt;$k$&lt;/span&gt; 堆的可能性&amp;quot;。&lt;/p&gt;
+&lt;p&gt;&lt;span class=&quot;math inline&quot;&gt;$N_k = \sum_i \gamma_{ik}$&lt;/span&gt; 是 &amp;quot;所有&lt;span class=&quot;math inline&quot;&gt;$x_i$&lt;/span&gt; 在第&lt;span class=&quot;math inline&quot;&gt;$k$&lt;/span&gt; 堆的可能性之和&amp;quot;。如果变成硬标签就是第k堆的数量，那样的标签要么是0要么是1.&lt;/p&gt;
+&lt;p&gt;更新的目标是&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\arg \max_{\mu_k, \sigma^2_k} \mathbb E[\log(p(Z_i=k)]= \arg \max_{\mu_k,\ \sigma^2_k} \sum_{i,\ k} \gamma_{ik} \left [ \log(\pi_k) + \log\left(N(x_i; \mu_k, \sigma^2_k)\right) \right]$$&lt;/div&gt;&lt;br /&gt;
+我说不清这个目标是什么意思。看起来好像是把软标签当成Z的分布，最大化 &lt;span class=&quot;math inline&quot;&gt;$\rm prior * likelihood$&lt;/span&gt; .&lt;/p&gt;
+&lt;p&gt;总之, 设&lt;span class=&quot;math inline&quot;&gt;$N$&lt;/span&gt; 是中心的总数，&lt;span class=&quot;math inline&quot;&gt;$N_j = \sum_i \gamma_{ij}$&lt;/span&gt;, 对目标求导数等于0 以后得到&lt;/p&gt;
+&lt;p&gt;&lt;span class=&quot;math inline&quot;&gt;$\mu_j^{\rm updated}  =\frac{1}{\hat N_j} \sum_i \gamma_{ij} x_i$&lt;/span&gt;&lt;br /&gt;
+&lt;span class=&quot;math inline&quot;&gt;$(\sigma^2_j)^{\rm new} =\frac{1}{\hat N_j} \sum_i \gamma_{ij} (x - \mu_j^{\rm updated})^2$&lt;/span&gt;&lt;br /&gt;
+&lt;span class=&quot;math inline&quot;&gt;$\pi_j^{\rm updated}=\hat N_j/N$&lt;/span&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/notes/SVM.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/notes/SVM.html" />
+    <title>SVM</title>
+    <published>2026-12-09T15:52:08Z</published>
+    <updated>2026-12-09T15:52:08Z</updated>
+    <content type="html">&lt;p&gt;Scaling &lt;span class=&quot;math inline&quot;&gt;$\bm w$&lt;/span&gt; changes margin gap:&lt;br /&gt;
+margin gap:  &lt;span class=&quot;math inline&quot;&gt;$\frac{2}{\|w\|}$&lt;/span&gt;&lt;br /&gt;
+Scaling &lt;span class=&quot;math inline&quot;&gt;$\bm \lambda$&lt;/span&gt; will scale the gap by &lt;span class=&quot;math inline&quot;&gt;$1/\lambda$&lt;/span&gt;.&lt;/p&gt;
+&lt;p&gt;Scaling &lt;span class=&quot;math inline&quot;&gt;$\bm b, \bm w$&lt;/span&gt;  simutaneously does not change  sample&#x27;s geometric distance.&lt;br /&gt;
+geometric distance &lt;span class=&quot;math inline&quot;&gt;$\frac{\bm w ^\top \bm x +\bm b}{\|\bm w\|}$&lt;/span&gt;.&lt;/p&gt;
 </content>
   </entry>
   <entry>
@@ -423,24 +442,6 @@ if both in the form exp, then &lt;span class=&quot;math inline&quot;&gt;$\log p/
 &lt;/li&gt;
 &lt;li&gt;&lt;/li&gt;
 &lt;li&gt;&lt;/li&gt;
-&lt;/ul&gt;
-</content>
-  </entry>
-  <entry>
-    <id>https://dbdo00.github.io/notes/journals/2026_07_08.html</id>
-    <link type="text/html" href="https://dbdo00.github.io/notes/journals/2026_07_08.html" />
-    <title>2026_07_08</title>
-    <published>2026-09-08T04:54:53Z</published>
-    <updated>2026-11-17T12:57:46Z</updated>
-    <content type="html">&lt;ul&gt;
-&lt;li&gt;design system &amp;amp; UI kit&lt;/li&gt;
-&lt;li&gt;atomic design&lt;/li&gt;
-&lt;li&gt;prototype&lt;/li&gt;
-&lt;li&gt;
-&lt;h1 id=&quot;component&quot;&gt;component&lt;/h1&gt;
-&lt;/li&gt;
-&lt;li&gt;master, instances. the characteristics of instances inherit the master&lt;/li&gt;
-&lt;li&gt;auto layout.&lt;/li&gt;
 &lt;/ul&gt;
 </content>
   </entry>
