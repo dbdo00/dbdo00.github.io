@@ -45,10 +45,78 @@
        bullshit here -->
     <!--email_off-->
     <div class="time"><em>last updated: Dec 11, 2026</em></div>
-    <p><strong>density estimation</strong><br />
-<a href="/Pasted image 20261211164338.png"><img class="bodyimg" src="/Pasted image 20261211164338.png"></a><br />
-histogram 会受到窗口选择的影响。KDE 会让bin边界变成可变的，通过让观测中间过渡变得光滑。<br />
-直方图可以看成一种<a href="https://scikit-learn.org/stable/modules/density.html" class="external-link">密度的估计</a>。KDE 是局部版本的直方图。</p>
+    <p><strong>density estimation</strong></p>
+<p><a href="/Pasted image 20261211181258.png"><img class="bodyimg" src="/Pasted image 20261211181258.png"></a><br />
+histogram 会受到bin 选择的影响。<br />
+<strong>Example:</strong> Say you have the heights of 10 people (in cm):</p>
+<p>150, 152, 158, 160, 161, 165, 170, 171, 178, 180</p>
+<p>If you use bins of width 10 starting at 150:</p>
+<table>
+<thead>
+<tr>
+<th>Bin</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>150–160</td>
+<td>3 (150, 152, 158)</td>
+</tr>
+<tr>
+<td>160–170</td>
+<td>3 (160, 161, 165)</td>
+</tr>
+<tr>
+<td>170–180</td>
+<td>3 (170, 171, 178)</td>
+</tr>
+<tr>
+<td>180–190</td>
+<td>1 (180)</td>
+</tr>
+<tr>
+<td>在这个bin宽度的直方图中，看起来180一下高度的分布是均匀的。</td>
+<td></td>
+</tr>
+<tr>
+<td>如果向右<em>平移</em> bin, 会是另一个直方图的图片。</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Bin</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>155–165</td>
+<td>4 (158, 160, 161, 165*)</td>
+</tr>
+<tr>
+<td>165–175</td>
+<td>3 (165*, 170, 171)</td>
+</tr>
+<tr>
+<td>175–185</td>
+<td>3 (178, 180, …)</td>
+</tr>
+<tr>
+<td>在这张图片里155-165的bin 里更多一些。</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>KDE 会让bin边界变成可变的，通过让观测中间过渡变得光滑。<br />
+直方图可以看成一种<a href="https://scikit-learn.org/stable/modules/density.html" class="external-link">密度的估计</a>。<br />
+对一个新的数据点<span class="math inline">$x_*$</span> , KDE 会把它的质量光滑地分配给每个点<span class="math inline">$x_i$</span>  ，贡献 <div class="math inline">$$q_{i,h}(x) =\frac{1}{h} K\left (\frac{x-x_i}{h}\right)$$</div>  平均在每一个点的贡献，得到<div class="math inline">$$\frac{1}{n} q_{i,h}(x) = \frac{1}{nh} \sum^n_{i=1}  K\left (\frac{x-x_i}{h}\right).$$</div></p>
+<blockquote>
+<p>为什么有<span class="math inline">$\frac{1}{h}$</span> ： <span class="math inline">$K$</span> 是一个密度函数。<span class="math inline">$x-x_i \mapsto \frac{x-x_i}{h}$</span> 。<span class="math inline">$h$</span> 会影响局部的细腻程度。再对K乘<span class="math inline">$\frac{1}{h}$</span> 让积分保持为<span class="math inline">$1$</span>.</p>
+</blockquote>
 <p><a href="/meanshift.html" class="internal-link">meanshift</a>  沿着密度向上找到密度最高点的方式找到数据的中心<br />
 K means 需要预先设定中心，和中心的数量。<br />
 <a href="/meanshift.html" class="internal-link">meanshift</a> 不需要，它能够自动找到中心， 以及多少个中心。meanshift 需要指定宽度（bandwidth）。</p>

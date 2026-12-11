@@ -3,11 +3,94 @@
   <title>dbdo notes</title>
   <id>https://dbdo00.github.io/notes</id>
   <link href="https://dbdo00.github.io/notes/atom.xml" rel="self" />
-  <updated>2026-12-11T08:54:20.305036Z</updated>
+  <updated>2026-12-11T10:13:24.610098Z</updated>
   <generator uri="https://github.com/llimllib/obsidian_notes/" version="1.0">
     Obsidian Notes
   </generator>
   <author><name>dbdo</name></author>
+  <entry>
+    <id>https://dbdo00.github.io/notes/Kernel_density_estimation.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/notes/Kernel_density_estimation.html" />
+    <title>Kernel density estimation</title>
+    <published>2026-12-11T08:53:46Z</published>
+    <updated>2026-12-11T10:13:01Z</updated>
+    <content type="html">&lt;p&gt;&lt;strong&gt;density estimation&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;/Pasted image 20261211181258.png&quot;&gt;&lt;img class=&quot;bodyimg&quot; src=&quot;/Pasted image 20261211181258.png&quot;&gt;&lt;/a&gt;&lt;br /&gt;
+histogram 会受到bin 选择的影响。&lt;br /&gt;
+&lt;strong&gt;Example:&lt;/strong&gt; Say you have the heights of 10 people (in cm):&lt;/p&gt;
+&lt;p&gt;150, 152, 158, 160, 161, 165, 170, 171, 178, 180&lt;/p&gt;
+&lt;p&gt;If you use bins of width 10 starting at 150:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Bin&lt;/th&gt;
+&lt;th&gt;Count&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;150–160&lt;/td&gt;
+&lt;td&gt;3 (150, 152, 158)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;160–170&lt;/td&gt;
+&lt;td&gt;3 (160, 161, 165)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;170–180&lt;/td&gt;
+&lt;td&gt;3 (170, 171, 178)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;180–190&lt;/td&gt;
+&lt;td&gt;1 (180)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;在这个bin宽度的直方图中，看起来180一下高度的分布是均匀的。&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;如果向右&lt;em&gt;平移&lt;/em&gt; bin, 会是另一个直方图的图片。&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Bin&lt;/th&gt;
+&lt;th&gt;Count&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;155–165&lt;/td&gt;
+&lt;td&gt;4 (158, 160, 161, 165*)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;165–175&lt;/td&gt;
+&lt;td&gt;3 (165*, 170, 171)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;175–185&lt;/td&gt;
+&lt;td&gt;3 (178, 180, …)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;在这张图片里155-165的bin 里更多一些。&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;KDE 会让bin边界变成可变的，通过让观测中间过渡变得光滑。&lt;br /&gt;
+直方图可以看成一种&lt;a href=&quot;https://scikit-learn.org/stable/modules/density.html&quot; class=&quot;external-link&quot;&gt;密度的估计&lt;/a&gt;。&lt;br /&gt;
+对一个新的数据点&lt;span class=&quot;math inline&quot;&gt;$x_*$&lt;/span&gt; , KDE 会把它的质量光滑地分配给每个点&lt;span class=&quot;math inline&quot;&gt;$x_i$&lt;/span&gt;  ，贡献 &lt;div class=&quot;math inline&quot;&gt;$$q_{i,h}(x) =\frac{1}{h} K\left (\frac{x-x_i}{h}\right)$$&lt;/div&gt;  平均在每一个点的贡献，得到&lt;div class=&quot;math inline&quot;&gt;$$\frac{1}{n} q_{i,h}(x) = \frac{1}{nh} \sum^n_{i=1}  K\left (\frac{x-x_i}{h}\right).$$&lt;/div&gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;为什么有&lt;span class=&quot;math inline&quot;&gt;$\frac{1}{h}$&lt;/span&gt; ： &lt;span class=&quot;math inline&quot;&gt;$K$&lt;/span&gt; 是一个密度函数。&lt;span class=&quot;math inline&quot;&gt;$x-x_i \mapsto \frac{x-x_i}{h}$&lt;/span&gt; 。&lt;span class=&quot;math inline&quot;&gt;$h$&lt;/span&gt; 会影响局部的细腻程度。再对K乘&lt;span class=&quot;math inline&quot;&gt;$\frac{1}{h}$&lt;/span&gt; 让积分保持为&lt;span class=&quot;math inline&quot;&gt;$1$&lt;/span&gt;.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;a href=&quot;/meanshift.html&quot; class=&quot;internal-link&quot;&gt;meanshift&lt;/a&gt;  沿着密度向上找到密度最高点的方式找到数据的中心&lt;br /&gt;
+K means 需要预先设定中心，和中心的数量。&lt;br /&gt;
+&lt;a href=&quot;/meanshift.html&quot; class=&quot;internal-link&quot;&gt;meanshift&lt;/a&gt; 不需要，它能够自动找到中心， 以及多少个中心。meanshift 需要指定宽度（bandwidth）。&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <id>https://dbdo00.github.io/notes/meanshift.html</id>
     <link type="text/html" href="https://dbdo00.github.io/notes/meanshift.html" />
@@ -16,21 +99,6 @@
     <updated>2026-12-11T08:53:46Z</updated>
     <content type="html">&lt;p&gt;mean shift 运行流程：输入数据，输入初始点（种子）。用种子进行迭代，收敛到一个中心点。&lt;br /&gt;
 sklearn 包中，&lt;code&gt;bin_seeding=False&lt;/code&gt; 每个数据点都作为种子。&lt;code&gt;bin_seeding=True&lt;/code&gt; 用bandwidth 大小的网格格点作为种子。&lt;code&gt;seeds&lt;/code&gt; 自己指定种子，&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
-    <id>https://dbdo00.github.io/notes/Kernel_density_estimation.html</id>
-    <link type="text/html" href="https://dbdo00.github.io/notes/Kernel_density_estimation.html" />
-    <title>Kernel density estimation</title>
-    <published>2026-12-11T08:53:46Z</published>
-    <updated>2026-12-11T08:53:46Z</updated>
-    <content type="html">&lt;p&gt;&lt;strong&gt;density estimation&lt;/strong&gt;&lt;br /&gt;
-&lt;a href=&quot;/Pasted image 20261211164338.png&quot;&gt;&lt;img class=&quot;bodyimg&quot; src=&quot;/Pasted image 20261211164338.png&quot;&gt;&lt;/a&gt;&lt;br /&gt;
-histogram 会受到窗口选择的影响。KDE 会让bin边界变成可变的，通过让观测中间过渡变得光滑。&lt;br /&gt;
-直方图可以看成一种&lt;a href=&quot;https://scikit-learn.org/stable/modules/density.html&quot; class=&quot;external-link&quot;&gt;密度的估计&lt;/a&gt;。KDE 是局部版本的直方图。&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;/meanshift.html&quot; class=&quot;internal-link&quot;&gt;meanshift&lt;/a&gt;  沿着密度向上找到密度最高点的方式找到数据的中心&lt;br /&gt;
-K means 需要预先设定中心，和中心的数量。&lt;br /&gt;
-&lt;a href=&quot;/meanshift.html&quot; class=&quot;internal-link&quot;&gt;meanshift&lt;/a&gt; 不需要，它能够自动找到中心， 以及多少个中心。meanshift 需要指定宽度（bandwidth）。&lt;/p&gt;
 </content>
   </entry>
   <entry>
