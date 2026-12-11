@@ -3,11 +3,21 @@
   <title>dbdo notes</title>
   <id>https://dbdo00.github.io/notes</id>
   <link href="https://dbdo00.github.io/notes/atom.xml" rel="self" />
-  <updated>2026-12-10T11:31:21.90782Z</updated>
+  <updated>2026-12-11T07:15:08.37566Z</updated>
   <generator uri="https://github.com/llimllib/obsidian_notes/" version="1.0">
     Obsidian Notes
   </generator>
   <author><name>dbdo</name></author>
+  <entry>
+    <id>https://dbdo00.github.io/notes/Clustering.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/notes/Clustering.html" />
+    <title>Clustering</title>
+    <published>2026-12-11T07:14:44Z</published>
+    <updated>2026-12-11T07:14:44Z</updated>
+    <content type="html">&lt;p&gt;K means 需要预先设定中心，和中心的数量。&lt;/p&gt;
+&lt;p&gt;meanshift 不需要，它能够自动找到中心， 以及多少个中心。meanshift 需要指定宽度（bandwidth）。&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <id>https://dbdo00.github.io/notes/EM.html</id>
     <link type="text/html" href="https://dbdo00.github.io/notes/EM.html" />
@@ -423,24 +433,6 @@ if both in the form exp, then &lt;span class=&quot;math inline&quot;&gt;$\log p/
 &lt;/li&gt;
 &lt;li&gt;&lt;span class=&quot;org-task task-todo&quot;&gt;&lt;span class=&quot;task-status&quot;&gt;TODO&lt;/span&gt; &lt;span class=&quot;task-title&quot;&gt;&lt;a href=&quot;https://distill.pub/2019/paths-perspective-on-value-learning/&quot; class=&quot;external-link&quot;&gt;https://distill.pub/2019/paths-perspective-on-value-learning/&lt;/a&gt; 想一下怎么可视化自己的rl项目&lt;/span&gt;&lt;/span&gt;&lt;details class=&quot;task-logbook&quot;&gt;&lt;summary&gt;⏱ 1h 31m · 2 entries&lt;/summary&gt;&lt;ul class=&quot;logbook-rows&quot;&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-15 Sun 23:34:53&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-16 Mon 00:35:30&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;1h 37s&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-16 Mon 00:35:38&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-16 Mon 01:06:20&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;30m 42s&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/li&gt;
 &lt;li&gt;&lt;span class=&quot;org-task task-todo&quot;&gt;&lt;span class=&quot;task-status&quot;&gt;TODO&lt;/span&gt; &lt;span class=&quot;task-title&quot;&gt;approximate 𝑄-learning&lt;/span&gt;&lt;/span&gt;&lt;details class=&quot;task-logbook&quot;&gt;&lt;summary&gt;⏱ 1h 36m · 2 entries&lt;/summary&gt;&lt;ul class=&quot;logbook-rows&quot;&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-15 Sun 23:35:11&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-16 Mon 00:35:39&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;1h 28s&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-16 Mon 00:35:44&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-16 Mon 01:11:49&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;36m 5s&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/li&gt;
-&lt;li&gt;&lt;/li&gt;
-&lt;/ul&gt;
-</content>
-  </entry>
-  <entry>
-    <id>https://dbdo00.github.io/notes/journals/2026_11_13.html</id>
-    <link type="text/html" href="https://dbdo00.github.io/notes/journals/2026_11_13.html" />
-    <title>2026_11_13</title>
-    <published>2026-11-13T05:07:40Z</published>
-    <updated>2026-11-17T12:57:46Z</updated>
-    <content type="html">&lt;ul&gt;
-&lt;li&gt;why #LinUCB works
-&lt;ul&gt;
-&lt;li&gt;the exploration term comes from Cauchy inequality and covariance. Although it seems to ignore the ridge term (?)&lt;/li&gt;
-&lt;li&gt;the exploitation term comes from ridge regression&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;/li&gt;
 &lt;li&gt;&lt;/li&gt;
 &lt;/ul&gt;
 </content>
