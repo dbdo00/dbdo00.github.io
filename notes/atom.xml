@@ -3,26 +3,17 @@
   <title>dbdo notes</title>
   <id>https://dbdo00.github.io/notes</id>
   <link href="https://dbdo00.github.io/notes/atom.xml" rel="self" />
-  <updated>2026-12-12T03:17:48.85844Z</updated>
+  <updated>2026-12-12T04:27:13.07524Z</updated>
   <generator uri="https://github.com/llimllib/obsidian_notes/" version="1.0">
     Obsidian Notes
   </generator>
   <author><name>dbdo</name></author>
   <entry>
-    <id>https://dbdo00.github.io/notes/Most_Likelihood_of_markov_reward_process.html</id>
-    <link type="text/html" href="https://dbdo00.github.io/notes/Most_Likelihood_of_markov_reward_process.html" />
-    <title>Most Likelihood of markov reward process</title>
-    <published>2026-12-11T16:44:44Z</published>
-    <updated>2026-12-11T16:44:44Z</updated>
-    <content type="html">&lt;p&gt;转移过程是伯努利概率。计算mle 得到：参数p和reward 的最大似然都是平均&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
     <id>https://dbdo00.github.io/notes/Policy_Gradient.html</id>
     <link type="text/html" href="https://dbdo00.github.io/notes/Policy_Gradient.html" />
     <title>Policy Gradient</title>
     <published>2026-12-11T16:43:23Z</published>
-    <updated>2026-12-11T16:43:23Z</updated>
+    <updated>2026-12-12T04:26:53Z</updated>
     <content type="html">&lt;p&gt;Policy gradient 中，我们直接参数化policy &lt;span class=&quot;math inline&quot;&gt;$\pi_\theta(a|s)$&lt;/span&gt;  , 然后优化它。&lt;/p&gt;
 &lt;p&gt;目标是&lt;span class=&quot;math inline&quot;&gt;$\mathbb E^{\pi_\theta}[G_\tau ]$&lt;/span&gt; 这里的&lt;span class=&quot;math inline&quot;&gt;$\tau$&lt;/span&gt; 是整个&lt;strong&gt;轨迹&lt;/strong&gt;，不是到某一步的收益。&lt;/p&gt;
 &lt;p&gt;通过 log trick ， 我们可以改写&lt;span class=&quot;math inline&quot;&gt;$\mathbb E[G_\tau]$&lt;/span&gt; 为&lt;span class=&quot;math inline&quot;&gt;$\pi_\theta$&lt;/span&gt;  的期望&lt;span class=&quot;math inline&quot;&gt;$\mathbb E[G_t \nabla_\theta \log(\pi(a,s))]$&lt;/span&gt; ，而不是&lt;span class=&quot;math inline&quot;&gt;$P(\tau)$&lt;/span&gt; （整条轨迹的概率）的，后者需要整条轨迹不好算. 改写后可以采样。&lt;/p&gt;
@@ -34,6 +25,15 @@
 &lt;ul&gt;
 &lt;li&gt;&lt;a href=&quot;https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html#id16&quot; class=&quot;external-link&quot;&gt;RL intro  (Openai Spinning up)&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/notes/Most_Likelihood_of_markov_reward_process.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/notes/Most_Likelihood_of_markov_reward_process.html" />
+    <title>Most Likelihood of markov reward process</title>
+    <published>2026-12-11T16:44:44Z</published>
+    <updated>2026-12-11T16:44:44Z</updated>
+    <content type="html">&lt;p&gt;转移过程是伯努利概率。计算mle 得到：参数p和reward 的最大似然都是平均&lt;/p&gt;
 </content>
   </entry>
   <entry>
