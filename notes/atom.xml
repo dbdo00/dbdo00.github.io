@@ -3,11 +3,20 @@
   <title>dbdo notes</title>
   <id>https://dbdo00.github.io/notes</id>
   <link href="https://dbdo00.github.io/notes/atom.xml" rel="self" />
-  <updated>2026-12-11T16:43:46.431115Z</updated>
+  <updated>2026-12-12T03:17:48.85844Z</updated>
   <generator uri="https://github.com/llimllib/obsidian_notes/" version="1.0">
     Obsidian Notes
   </generator>
   <author><name>dbdo</name></author>
+  <entry>
+    <id>https://dbdo00.github.io/notes/Most_Likelihood_of_markov_reward_process.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/notes/Most_Likelihood_of_markov_reward_process.html" />
+    <title>Most Likelihood of markov reward process</title>
+    <published>2026-12-11T16:44:44Z</published>
+    <updated>2026-12-11T16:44:44Z</updated>
+    <content type="html">&lt;p&gt;转移过程是伯努利概率。计算mle 得到：参数p和reward 的最大似然都是平均&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <id>https://dbdo00.github.io/notes/Policy_Gradient.html</id>
     <link type="text/html" href="https://dbdo00.github.io/notes/Policy_Gradient.html" />
@@ -473,19 +482,6 @@ if both in the form exp, then &lt;span class=&quot;math inline&quot;&gt;$\log p/
     <updated>2026-11-18T14:21:42Z</updated>
     <content type="html">&lt;ul&gt;
 &lt;li&gt;today i read about the red eye and blue eye puzzle. the invalid reasoning might be: the assumption requires the condition that  the blue eyed person does not see other blue eyed people. so seems the induction step cannot be completed&lt;/li&gt;
-&lt;li&gt;&lt;/li&gt;
-&lt;/ul&gt;
-</content>
-  </entry>
-  <entry>
-    <id>https://dbdo00.github.io/notes/journals/2026_11_17.html</id>
-    <link type="text/html" href="https://dbdo00.github.io/notes/journals/2026_11_17.html" />
-    <title>2026_11_17</title>
-    <published>2026-11-17T08:16:42Z</published>
-    <updated>2026-11-18T10:45:11Z</updated>
-    <content type="html">&lt;ul&gt;
-&lt;li&gt;&lt;span class=&quot;org-task task-todo&quot;&gt;&lt;span class=&quot;task-status&quot;&gt;TODO&lt;/span&gt; &lt;span class=&quot;task-title&quot;&gt;dataset handling. for recommendation data especially&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
-&lt;li&gt;confirmed that regret bound does not directly help model evaluation&lt;/li&gt;
 &lt;li&gt;&lt;/li&gt;
 &lt;/ul&gt;
 </content>
