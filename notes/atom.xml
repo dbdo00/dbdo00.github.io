@@ -3,7 +3,7 @@
   <title>dbdo notes</title>
   <id>https://dbdo00.github.io/notes</id>
   <link href="https://dbdo00.github.io/notes/atom.xml" rel="self" />
-  <updated>2026-12-12T04:27:13.07524Z</updated>
+  <updated>2026-12-12T13:37:05.140282Z</updated>
   <generator uri="https://github.com/llimllib/obsidian_notes/" version="1.0">
     Obsidian Notes
   </generator>
@@ -13,10 +13,14 @@
     <link type="text/html" href="https://dbdo00.github.io/notes/Policy_Gradient.html" />
     <title>Policy Gradient</title>
     <published>2026-12-11T16:43:23Z</published>
-    <updated>2026-12-12T04:26:53Z</updated>
+    <updated>2026-12-12T13:36:41Z</updated>
     <content type="html">&lt;p&gt;Policy gradient 中，我们直接参数化policy &lt;span class=&quot;math inline&quot;&gt;$\pi_\theta(a|s)$&lt;/span&gt;  , 然后优化它。&lt;/p&gt;
 &lt;p&gt;目标是&lt;span class=&quot;math inline&quot;&gt;$\mathbb E^{\pi_\theta}[G_\tau ]$&lt;/span&gt; 这里的&lt;span class=&quot;math inline&quot;&gt;$\tau$&lt;/span&gt; 是整个&lt;strong&gt;轨迹&lt;/strong&gt;，不是到某一步的收益。&lt;/p&gt;
-&lt;p&gt;通过 log trick ， 我们可以改写&lt;span class=&quot;math inline&quot;&gt;$\mathbb E[G_\tau]$&lt;/span&gt; 为&lt;span class=&quot;math inline&quot;&gt;$\pi_\theta$&lt;/span&gt;  的期望&lt;span class=&quot;math inline&quot;&gt;$\mathbb E[G_t \nabla_\theta \log(\pi(a,s))]$&lt;/span&gt; ，而不是&lt;span class=&quot;math inline&quot;&gt;$P(\tau)$&lt;/span&gt; （整条轨迹的概率）的，后者需要整条轨迹不好算. 改写后可以采样。&lt;/p&gt;
+&lt;p&gt;通过 log trick ， 我们可以改写&lt;span class=&quot;math inline&quot;&gt;$\mathbb E[G_\tau]$&lt;/span&gt; 为 &lt;span class=&quot;math inline&quot;&gt;$\pi_\theta(a_t \mid s_t)$&lt;/span&gt;  的期望，而不是&lt;span class=&quot;math inline&quot;&gt;$P^{\pi_\theta}(\tau)$&lt;/span&gt; （整条轨迹的概率）的，后者需要整条轨迹不好算.&lt;br /&gt;
+&lt;span class=&quot;math inline&quot;&gt;$P(\tau)$&lt;/span&gt; 是一个关于整条轨迹的概率 ，这个轨迹可以分成很多步 &lt;span class=&quot;math inline&quot;&gt;$S_0,\ A_1, S_2, A_{T-1 } \ldots S_T$&lt;/span&gt;.&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$P(\tau) = P(S_0) P_\theta(A_1 \mid S_0)  P_\theta(A_2 \mid S_1) \ldots P(S_T)$$&lt;/div&gt;每一步出现的 &lt;span class=&quot;math inline&quot;&gt;$A_t$&lt;/span&gt; 概率受到参数&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 的影响， 初始状态和最终状态和policy无关，所以和&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 无关。所以&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\nabla_\theta \log P_\theta(\tau) = \nabla_\theta \log (P(S_0) ) \log (P_\theta(A_1 \mid S_0)) + \log(  P_\theta(A_2 \mid S_1)) \ldots \log( P(S_T)) = \sum^{T-1}_{i=1} \log (P_\theta(A_i | S_{i-1}).$$&lt;/div&gt;&lt;br /&gt;
+改写后可以采样。&lt;/p&gt;
 &lt;p&gt;之后就是用各种办法降低方差。to-go reward ， baseline PG 等。&lt;br /&gt;
 一个这里常用的论证方法是，所有对分布 &lt;span class=&quot;math inline&quot;&gt;$\theta(s_t, a)$&lt;/span&gt;求任何&lt;strong&gt;只是关于&lt;span class=&quot;math inline&quot;&gt;$s_t$&lt;/span&gt;&lt;/strong&gt; 的函数的期望&lt;div class=&quot;math inline&quot;&gt;$$\mathbb E^{\pi_\theta}[f(s_t)]$$&lt;/div&gt;都是常数，所以&lt;br /&gt;
 &lt;div class=&quot;math inline&quot;&gt;$$\nabla_\theta \mathbb E^{\pi_\theta}[f(s_t)]$$&lt;/div&gt;&lt;br /&gt;
@@ -25,15 +29,7 @@
 &lt;ul&gt;
 &lt;li&gt;&lt;a href=&quot;https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html#id16&quot; class=&quot;external-link&quot;&gt;RL intro  (Openai Spinning up)&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
-</content>
-  </entry>
-  <entry>
-    <id>https://dbdo00.github.io/notes/Most_Likelihood_of_markov_reward_process.html</id>
-    <link type="text/html" href="https://dbdo00.github.io/notes/Most_Likelihood_of_markov_reward_process.html" />
-    <title>Most Likelihood of markov reward process</title>
-    <published>2026-12-11T16:44:44Z</published>
-    <updated>2026-12-11T16:44:44Z</updated>
-    <content type="html">&lt;p&gt;转移过程是伯努利概率。计算mle 得到：参数p和reward 的最大似然都是平均&lt;/p&gt;
+&lt;h3 id=&quot;pg-with-baseline&quot;&gt;PG with Baseline&lt;/h3&gt;
 </content>
   </entry>
   <entry>
@@ -41,7 +37,7 @@
     <link type="text/html" href="https://dbdo00.github.io/notes/Kernel_density_estimation.html" />
     <title>Kernel density estimation</title>
     <published>2026-12-11T08:53:46Z</published>
-    <updated>2026-12-11T10:13:01Z</updated>
+    <updated>2026-12-12T13:36:41Z</updated>
     <content type="html">&lt;p&gt;&lt;strong&gt;density estimation&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;/Pasted image 20261211181258.png&quot;&gt;&lt;img class=&quot;bodyimg&quot; src=&quot;/Pasted image 20261211181258.png&quot;&gt;&lt;/a&gt;&lt;br /&gt;
 histogram 会受到bin 选择的影响。&lt;br /&gt;
@@ -72,42 +68,37 @@ histogram 会受到bin 选择的影响。&lt;br /&gt;
 &lt;td&gt;180–190&lt;/td&gt;
 &lt;td&gt;1 (180)&lt;/td&gt;
 &lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;在这个bin宽度的直方图中，看起来180一下高度的分布是均匀的。&lt;/td&gt;
-&lt;td&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;如果向右&lt;em&gt;平移&lt;/em&gt; bin, 会是另一个直方图的图片。&lt;/td&gt;
-&lt;td&gt;&lt;/td&gt;
-&lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
+&lt;p&gt;在这个bin宽度的直方图中，看起来180一下高度的分布是均匀的。&lt;br /&gt;
+如果向右&lt;em&gt;平移&lt;/em&gt; bin, 会是另一个直方图的图片。&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
 &lt;th&gt;Bin&lt;/th&gt;
 &lt;th&gt;Count&lt;/th&gt;
+&lt;th&gt;&lt;/th&gt;
 &lt;/tr&gt;
 &lt;/thead&gt;
 &lt;tbody&gt;
 &lt;tr&gt;
 &lt;td&gt;155–165&lt;/td&gt;
 &lt;td&gt;4 (158, 160, 161, 165*)&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;165–175&lt;/td&gt;
 &lt;td&gt;3 (165*, 170, 171)&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;175–185&lt;/td&gt;
 &lt;td&gt;3 (178, 180, …)&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;在这张图片里155-165的bin 里更多一些。&lt;/td&gt;
 &lt;td&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
+&lt;p&gt;在这张图片里155-165的bin 里更多一些。&lt;/p&gt;
 &lt;p&gt;KDE 会让bin边界变成可变的，通过让观测中间过渡变得光滑。&lt;br /&gt;
 直方图可以看成一种&lt;a href=&quot;https://scikit-learn.org/stable/modules/density.html&quot; class=&quot;external-link&quot;&gt;密度的估计&lt;/a&gt;。&lt;br /&gt;
 对一个新的数据点&lt;span class=&quot;math inline&quot;&gt;$x_*$&lt;/span&gt; , KDE 会把它的质量光滑地分配给每个点&lt;span class=&quot;math inline&quot;&gt;$x_i$&lt;/span&gt;  ，贡献 &lt;div class=&quot;math inline&quot;&gt;$$q_{i,h}(x) =\frac{1}{h} K\left (\frac{x-x_i}{h}\right)$$&lt;/div&gt;  平均在每一个点的贡献，得到&lt;div class=&quot;math inline&quot;&gt;$$\frac{1}{n} q_{i,h}(x) = \frac{1}{nh} \sum^n_{i=1}  K\left (\frac{x-x_i}{h}\right).$$&lt;/div&gt;&lt;/p&gt;
@@ -117,6 +108,15 @@ histogram 会受到bin 选择的影响。&lt;br /&gt;
 &lt;p&gt;&lt;a href=&quot;/meanshift.html&quot; class=&quot;internal-link&quot;&gt;meanshift&lt;/a&gt;  沿着密度向上找到密度最高点的方式找到数据的中心&lt;br /&gt;
 K means 需要预先设定中心，和中心的数量。&lt;br /&gt;
 &lt;a href=&quot;/meanshift.html&quot; class=&quot;internal-link&quot;&gt;meanshift&lt;/a&gt; 不需要，它能够自动找到中心， 以及多少个中心。meanshift 需要指定宽度（bandwidth）。&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/notes/Most_Likelihood_of_markov_reward_process.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/notes/Most_Likelihood_of_markov_reward_process.html" />
+    <title>Most Likelihood of markov reward process</title>
+    <published>2026-12-11T16:44:44Z</published>
+    <updated>2026-12-11T16:44:44Z</updated>
+    <content type="html">&lt;p&gt;转移过程是伯努利概率。计算mle 得到：参数p和reward 的最大似然都是平均&lt;/p&gt;
 </content>
   </entry>
   <entry>
