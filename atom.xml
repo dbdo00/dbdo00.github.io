@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>dbdo notes</title>
+  <id>https://dbdo00.github.io/</id>
+  <link href="https://dbdo00.github.io/atom.xml" rel="self" />
+  <updated>2026-12-12T15:44:08.890415Z</updated>
+  <generator uri="https://github.com/llimllib/obsidian_notes/" version="1.0">
+    Obsidian Notes
+  </generator>
+  <author><name>dbdo</name></author>
+  <entry>
+    <id>https://dbdo00.github.io/Kernel_density_estimation.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/Kernel_density_estimation.html" />
+    <title>Kernel density estimation</title>
+    <published>2026-12-11T08:53:46Z</published>
+    <updated>2026-12-12T15:32:53Z</updated>
+    <content type="html">&lt;p&gt;&lt;strong&gt;density estimation&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;/Pasted image 20261211181258.png&quot;&gt;&lt;img class=&quot;bodyimg&quot; src=&quot;/Pasted image 20261211181258.png&quot;&gt;&lt;/a&gt;&lt;br /&gt;
+histogram 会受到bin 选择的影响。&lt;br /&gt;
+&lt;strong&gt;Example:&lt;/strong&gt; Say you have the heights of 10 people (in cm):&lt;/p&gt;
+&lt;p&gt;150, 152, 158, 160, 161, 165, 170, 171, 178, 180&lt;/p&gt;
+&lt;p&gt;If you use bins of width 10 starting at 150:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Bin&lt;/th&gt;
+&lt;th&gt;Count&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;150–160&lt;/td&gt;
+&lt;td&gt;3 (150, 152, 158)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;160–170&lt;/td&gt;
+&lt;td&gt;3 (160, 161, 165)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;170–180&lt;/td&gt;
+&lt;td&gt;3 (170, 171, 178)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;180–190&lt;/td&gt;
+&lt;td&gt;1 (180)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;在这个bin宽度的直方图中，看起来180一下高度的分布是均匀的。&lt;br /&gt;
+如果向右&lt;em&gt;平移&lt;/em&gt; bin, 会是另一个直方图的图片。&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Bin&lt;/th&gt;
+&lt;th&gt;Count&lt;/th&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;155–165&lt;/td&gt;
+&lt;td&gt;4 (158, 160, 161, 165*)&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;165–175&lt;/td&gt;
+&lt;td&gt;3 (165*, 170, 171)&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;175–185&lt;/td&gt;
+&lt;td&gt;3 (178, 180, …)&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;在这张图片里155-165的bin 里更多一些。&lt;/p&gt;
+&lt;p&gt;KDE 会让bin边界变成可变的，通过让观测中间过渡变得光滑。&lt;br /&gt;
+直方图可以看成一种&lt;a href=&quot;https://scikit-learn.org/stable/modules/density.html&quot; class=&quot;external-link&quot;&gt;密度的估计&lt;/a&gt;。&lt;br /&gt;
+对一个新的数据点&lt;span class=&quot;math inline&quot;&gt;$x_*$&lt;/span&gt; , KDE 会把它的质量光滑地分配给每个点&lt;span class=&quot;math inline&quot;&gt;$x_i$&lt;/span&gt;  ，贡献 &lt;div class=&quot;math inline&quot;&gt;$$q_{i,h}(x) =\frac{1}{h} K\left (\frac{x-x_i}{h}\right)$$&lt;/div&gt;  平均在每一个点的贡献，得到&lt;div class=&quot;math inline&quot;&gt;$$\frac{1}{n} q_{i,h}(x) = \frac{1}{nh} \sum^n_{i=1}  K\left (\frac{x-x_i}{h}\right).$$&lt;/div&gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;为什么有&lt;span class=&quot;math inline&quot;&gt;$\frac{1}{h}$&lt;/span&gt; ： &lt;span class=&quot;math inline&quot;&gt;$K$&lt;/span&gt; 是一个密度函数。&lt;span class=&quot;math inline&quot;&gt;$x-x_i \mapsto \frac{x-x_i}{h}$&lt;/span&gt; 。&lt;span class=&quot;math inline&quot;&gt;$h$&lt;/span&gt; 会影响局部的细腻程度。再对K乘&lt;span class=&quot;math inline&quot;&gt;$\frac{1}{h}$&lt;/span&gt; 让积分保持为&lt;span class=&quot;math inline&quot;&gt;$1$&lt;/span&gt;.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;a href=&quot;/meanshift.html&quot; class=&quot;internal-link&quot;&gt;meanshift&lt;/a&gt;  沿着密度向上找到密度最高点的方式找到数据的中心&lt;br /&gt;
+K means 需要预先设定中心，和中心的数量。&lt;br /&gt;
+&lt;a href=&quot;/meanshift.html&quot; class=&quot;internal-link&quot;&gt;meanshift&lt;/a&gt; 不需要，它能够自动找到中心， 以及多少个中心。meanshift 需要指定宽度（bandwidth）。&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/Policy_Gradient.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/Policy_Gradient.html" />
+    <title>Policy Gradient</title>
+    <published>2026-12-11T16:43:23Z</published>
+    <updated>2026-12-12T15:28:32Z</updated>
+    <content type="html">&lt;p&gt;Policy gradient 中，我们直接参数化policy &lt;span class=&quot;math inline&quot;&gt;$\pi_\theta(a|s)$&lt;/span&gt;  , 然后优化它。&lt;/p&gt;
+&lt;p&gt;目标是&lt;span class=&quot;math inline&quot;&gt;$\mathbb E^{\pi_\theta}[G_\tau ]$&lt;/span&gt; 这里的&lt;span class=&quot;math inline&quot;&gt;$\tau$&lt;/span&gt; 是整个&lt;strong&gt;轨迹&lt;/strong&gt;，不是到某一步的收益。&lt;/p&gt;
+&lt;p&gt;通过 log trick ， 我们可以改写&lt;span class=&quot;math inline&quot;&gt;$\mathbb E[G_\tau]$&lt;/span&gt; 为每一步动作 &lt;span class=&quot;math inline&quot;&gt;$\pi_\theta(a_t \mid s_t)$&lt;/span&gt;  的期望，而不是&lt;span class=&quot;math inline&quot;&gt;$P^{\pi_\theta}(\tau)$&lt;/span&gt; （整条轨迹的概率）的，后者需要整条轨迹不好算.&lt;br /&gt;
+&lt;span class=&quot;math inline&quot;&gt;$P(\tau)$&lt;/span&gt; 是一个关于整条轨迹的概率 ，这个轨迹可以分成很多步 &lt;span class=&quot;math inline&quot;&gt;$S_0,\ A_1, S_2, A_{T-1 } \ldots S_T$&lt;/span&gt;.&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$P(\tau) = P(S_0) P_\theta(A_1 \mid S_0)  P_\theta(A_2 \mid S_1) \ldots P(S_T)$$&lt;/div&gt;&lt;br /&gt;
+&lt;em&gt;（上面和下面公式需要乘上每一步转移概率）&lt;/em&gt;&lt;br /&gt;
+每一步出现的 &lt;span class=&quot;math inline&quot;&gt;$A_t$&lt;/span&gt; 概率受到参数&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 的影响， 初始状态和最终状态和转移概率和policy无关，所以和&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 无关。所以&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\nabla_\theta \log P_\theta(\tau) = \nabla_\theta \log (P(S_0) ) \log (P_\theta(A_1 \mid S_0)) + \log(  P_\theta(A_2 \mid S_1)) \ldots \log( P(S_T)) = \sum^{T-1}_{i=1}\nabla_\theta  \log P_\theta( A_i | S_{i-1})$$&lt;/div&gt;&lt;/p&gt;
+&lt;p&gt;所以&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\nabla_\theta \mathbb E^\theta[G_\tau] = \sum_\tau G_\tau P_\theta(\tau) = \sum_\tau G_\tau \sum_{\substack{1\leq i \leq T-1}}\nabla_\theta  \log P_\theta( A_{\tau ,i} | S_{\tau,i-1})$$&lt;/div&gt;&lt;br /&gt;
+这里下标&lt;span class=&quot;math inline&quot;&gt;$\tau,i$&lt;/span&gt;和&lt;span class=&quot;math inline&quot;&gt;$\tau, i-1$&lt;/span&gt;是指&lt;span class=&quot;math inline&quot;&gt;$A_{\tau, i}$&lt;/span&gt; 和&lt;span class=&quot;math inline&quot;&gt;$S_{\tau, i-1}$&lt;/span&gt; 发生在&lt;span class=&quot;math inline&quot;&gt;$\tau$&lt;/span&gt; 这个轨迹里的分别&lt;span class=&quot;math inline&quot;&gt;$i$&lt;/span&gt; 和&lt;span class=&quot;math inline&quot;&gt;$i-1$&lt;/span&gt;步.&lt;br /&gt;
+改写后可以采样。&lt;/p&gt;
+&lt;p&gt;之后就是用各种办法降低方差。to-go reward ， baseline PG 等。&lt;br /&gt;
+一个这里常用的论证方法是，所有对分布 &lt;span class=&quot;math inline&quot;&gt;$\theta(s_t, a)$&lt;/span&gt;求任何&lt;strong&gt;只是关于&lt;span class=&quot;math inline&quot;&gt;$s_t$&lt;/span&gt;&lt;/strong&gt; 的函数的期望&lt;div class=&quot;math inline&quot;&gt;$$\mathbb E^{\pi_\theta}[f(s_t)]$$&lt;/div&gt;都是常数，所以&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\nabla_\theta \mathbb E^{\pi_\theta}[f(s_t)]$$&lt;/div&gt;&lt;br /&gt;
+等于零！&lt;/p&gt;
+&lt;p&gt;参考:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html#id16&quot; class=&quot;external-link&quot;&gt;RL intro  (Openai Spinning up)&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;pg-with-baseline&quot;&gt;PG with Baseline&lt;/h3&gt;
+&lt;p&gt;在某一个状态选择一个动作的概率的对数梯度期望值为0.&lt;br /&gt;
+这里有两个随机变量：状态&lt;span class=&quot;math inline&quot;&gt;$S$&lt;/span&gt; 和动作&lt;span class=&quot;math inline&quot;&gt;$A$&lt;/span&gt;&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\mathbb E[\nabla_\theta \log \pi_\theta(A, S) \mid \theta]=\sum_s\mathbb E[\nabla_\theta \log \pi_\theta(A \mid S) \mid \theta, S=s]P(S=s)$$&lt;/div&gt;  这里&lt;span class=&quot;math inline&quot;&gt;$S=s$&lt;/span&gt; 的概率假设和&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 无关。&lt;br /&gt;
+&lt;span class=&quot;math inline&quot;&gt;$E[\nabla_\theta \log \pi_\theta(A \mid S) \mid \theta, S=s] =\sum_a \nabla_\theta \log \pi_\theta(A=a|s) \pi_\theta(A\mid s) =\sum \nabla_\theta  \pi_\theta(A\mid s)=\nabla_\theta\sum\pi_\theta(A\mid s)=\nabla_\theta 1=0$&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;所以&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\mathbb E[\nabla_\theta \log \pi_\theta(A, S) \mid \theta]=0$$&lt;/div&gt;&lt;br /&gt;
+所以可以从&lt;span class=&quot;math inline&quot;&gt;$\nabla_\theta \mathbb E[G_\tau]$&lt;/span&gt; 中减去任意的 &lt;span class=&quot;math inline&quot;&gt;$E[\nabla_\theta \log \pi_\theta(A, S) B(S)]$&lt;/span&gt; ，而不改变期望值 。&lt;/p&gt;
+&lt;p&gt;这里的&lt;span class=&quot;math inline&quot;&gt;$P(S=s)$&lt;/span&gt; &lt;strong&gt;不是求梯度的对象的一部分&lt;/strong&gt; 。（大概是构成概率的权重）。&lt;/p&gt;
+&lt;p&gt;&lt;div class=&quot;math inline&quot;&gt;$$\nabla_\theta \mathbb E[ \log \pi_\theta(A, S) \mid \theta]=0$$&lt;/div&gt; 也等于0是因为policy gradient theorem.是因为policy是因为po li c y是因为po li c是因为po li是因为po l是因为po是因为p是因为是yn wz是yn w是yn是y是uiu也等于ye dg yuye dg yye dgye dyey&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/Most_Likelihood_of_markov_reward_process.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/Most_Likelihood_of_markov_reward_process.html" />
+    <title>Most Likelihood of markov reward process</title>
+    <published>2026-12-11T16:44:44Z</published>
+    <updated>2026-12-11T16:44:44Z</updated>
+    <content type="html">&lt;p&gt;转移过程是伯努利概率。计算mle 得到：参数p和reward 的最大似然都是平均&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/meanshift.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/meanshift.html" />
+    <title>meanshift</title>
+    <published>2026-12-11T08:53:46Z</published>
+    <updated>2026-12-11T08:53:46Z</updated>
+    <content type="html">&lt;p&gt;mean shift 运行流程：输入数据，输入初始点（种子）。用种子进行迭代，收敛到一个中心点。&lt;br /&gt;
+sklearn 包中，&lt;code&gt;bin_seeding=False&lt;/code&gt; 每个数据点都作为种子。&lt;code&gt;bin_seeding=True&lt;/code&gt; 用bandwidth 大小的网格格点作为种子。&lt;code&gt;seeds&lt;/code&gt; 自己指定种子，&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/EM.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/EM.html" />
+    <title>EM</title>
+    <published>2026-12-10T10:31:25Z</published>
+    <updated>2026-12-10T11:30:50Z</updated>
+    <content type="html">&lt;p&gt;&lt;strong&gt;E-step&lt;/strong&gt; 计算每个数据点&lt;span class=&quot;math inline&quot;&gt;$x_i$&lt;/span&gt; 属于cluster k 的概率 &lt;span class=&quot;math inline&quot;&gt;$\gamma_{ik}$&lt;/span&gt; . 这是对隐藏变量&lt;span class=&quot;math inline&quot;&gt;$Z_i$&lt;/span&gt; (&lt;span class=&quot;math inline&quot;&gt;$x_i$&lt;/span&gt; 在的堆) 的&lt;em&gt;猜测&lt;/em&gt;。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;M-step&lt;/strong&gt; 假如&lt;span class=&quot;math inline&quot;&gt;$Z_i$&lt;/span&gt; 是确定的，&lt;span class=&quot;math inline&quot;&gt;$P(Z_i=k)$&lt;/span&gt; 只有0或者1 的结果。&lt;/p&gt;
+&lt;p&gt;&lt;span class=&quot;math inline&quot;&gt;$\gamma_{ik} \in [0,1]$&lt;/span&gt; 给出软的标签，&amp;quot;&lt;span class=&quot;math inline&quot;&gt;$x_i$&lt;/span&gt; 在第&lt;span class=&quot;math inline&quot;&gt;$k$&lt;/span&gt; 堆的可能性&amp;quot;。&lt;/p&gt;
+&lt;p&gt;&lt;span class=&quot;math inline&quot;&gt;$N_k = \sum_i \gamma_{ik}$&lt;/span&gt; 是 &amp;quot;所有&lt;span class=&quot;math inline&quot;&gt;$x_i$&lt;/span&gt; 在第&lt;span class=&quot;math inline&quot;&gt;$k$&lt;/span&gt; 堆的可能性之和&amp;quot;。如果变成硬标签就是第k堆的数量，那样的标签要么是0要么是1.&lt;/p&gt;
+&lt;p&gt;更新的目标是&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\arg \max_{\mu_k, \sigma^2_k} \mathbb E[\log(p(Z_i=k)]= \arg \max_{\mu_k,\ \sigma^2_k} \sum_{i,\ k} \gamma_{ik} \left [ \log(\pi_k) + \log\left(N(x_i; \mu_k, \sigma^2_k)\right) \right]$$&lt;/div&gt;&lt;br /&gt;
+我说不清这个目标是什么意思(也许有错误）。看起来好像是把软标签当成Z的分布，在这个分布下，最大化 &lt;span class=&quot;math inline&quot;&gt;$\rm prior * likelihood$&lt;/span&gt; 的期望.&lt;/p&gt;
+&lt;p&gt;总之, 设&lt;span class=&quot;math inline&quot;&gt;$N$&lt;/span&gt; 是中心的总数，&lt;span class=&quot;math inline&quot;&gt;$N_j = \sum_i \gamma_{ij}$&lt;/span&gt;, 对目标求导数等于0 以后得到&lt;/p&gt;
+&lt;p&gt;&lt;span class=&quot;math inline&quot;&gt;$\mu_j^{\rm updated}  =\frac{1}{\hat N_j} \sum_i \gamma_{ij} x_i$&lt;/span&gt;&lt;br /&gt;
+&lt;span class=&quot;math inline&quot;&gt;$(\sigma^2_j)^{\rm new} =\frac{1}{\hat N_j} \sum_i \gamma_{ij} (x - \mu_j^{\rm updated})^2$&lt;/span&gt;&lt;br /&gt;
+&lt;span class=&quot;math inline&quot;&gt;$\pi_j^{\rm updated}=\hat N_j/N$&lt;/span&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/PCA.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/PCA.html" />
+    <title>PCA</title>
+    <published>2026-12-09T15:52:08Z</published>
+    <updated>2026-12-10T10:31:25Z</updated>
+    <content type="html">&lt;p&gt;第一步是 每个特征减去&lt;em&gt;该特征的平均值&lt;/em&gt;。&lt;br /&gt;
+样本矩阵的每一行是样本（不同特征的值）。&lt;br /&gt;
+对应地，每一列是，对同一个特征，每个样本的值。&lt;/p&gt;
+&lt;p&gt;例如，两个观察到样本是&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$x_1 = [13,\ 21]^\top, x_2 = [11,\ 23]^\top$$&lt;/div&gt;&lt;br /&gt;
+那么&lt;span class=&quot;math inline&quot;&gt;$\bar x = \frac{1}{2} ([13,\ 21]^\top + [11,\ 23]^\top)=[12,\  22]^\top$&lt;/span&gt;.&lt;br /&gt;
+&lt;span class=&quot;math inline&quot;&gt;$\bar x$&lt;/span&gt; 等于 [第一个特征的平均，第二个特征的平均值]。&lt;/p&gt;
+&lt;p&gt;对每个样本中的特征，减去该特征的平均值 &lt;div class=&quot;math inline&quot;&gt;$$\bar x_1 =[13 -12,\ 21 -22]^\top = [1,\ -1]^\top$$&lt;/div&gt;&lt;div class=&quot;math inline&quot;&gt;$$\bar x_2 = [11,\ 23]^\top - [12, 22]^\top =[-1, 1]^\top$$&lt;/div&gt;&lt;br /&gt;
+然后对PC1, ..PCk 投影&lt;span class=&quot;math inline&quot;&gt;$\bar x_1$&lt;/span&gt; 和&lt;span class=&quot;math inline&quot;&gt;$\bar x_2$&lt;/span&gt; . 最后再加上&lt;span class=&quot;math inline&quot;&gt;$\bar x$&lt;/span&gt; 就是&lt;em&gt;重建&lt;/em&gt; 的&lt;span class=&quot;math inline&quot;&gt;$\hat x_1$&lt;/span&gt; 和&lt;span class=&quot;math inline&quot;&gt;$\hat x_2$&lt;/span&gt; .&lt;/p&gt;
+&lt;p&gt;SVD. pca 可以对一个样本数据中心化，再投影以后加上平均来重建。&lt;br /&gt;
+这样会有一个最小化的误差。&lt;br /&gt;
+另一种做法是对一个矩阵&lt;span class=&quot;math inline&quot;&gt;$X\in \mathbb R^{m\times n}$&lt;/span&gt; 找到&lt;span class=&quot;math inline&quot;&gt;$X_r \in \mathbb R^{m\times r}$&lt;/span&gt;  ，&lt;span class=&quot;math inline&quot;&gt;$r &lt; n$&lt;/span&gt;,  使得 &lt;span class=&quot;math inline&quot;&gt;$\|X- X_r\|_F^2$&lt;/span&gt; 最小（减法中后者缺的列补成0， &lt;span class=&quot;math inline&quot;&gt;$\|\|_F^2$&lt;/span&gt; 是矩阵每一个entry 平方的和）。&lt;br /&gt;
+SVD分解能把&lt;span class=&quot;math inline&quot;&gt;$X$&lt;/span&gt; 写成&lt;span class=&quot;math inline&quot;&gt;$X=UDV^\top$&lt;/span&gt; 其中&lt;span class=&quot;math inline&quot;&gt;$U^\top U=I$&lt;/span&gt; , 而&lt;span class=&quot;math inline&quot;&gt;$D$&lt;/span&gt; 是对角矩阵。&lt;br /&gt;
+所以&lt;span class=&quot;math inline&quot;&gt;$X^\top X = VD^\top U^\top U D V^\top= VD^2 V^\top$&lt;/span&gt; .&lt;br /&gt;
+这里&lt;span class=&quot;math inline&quot;&gt;$D^2$&lt;/span&gt; 依然是一个对角矩阵。&lt;br /&gt;
+&lt;span class=&quot;math inline&quot;&gt;$S= \frac{1}{n} X^\top X$&lt;/span&gt;.&lt;br /&gt;
+所以 &lt;span class=&quot;math inline&quot;&gt;$X^\top X$&lt;/span&gt; 和PCA 中的&lt;span class=&quot;math inline&quot;&gt;$S$&lt;/span&gt; 差一个&lt;span class=&quot;math inline&quot;&gt;$1/n$&lt;/span&gt;.&lt;/p&gt;
+&lt;p&gt;假设 &lt;span class=&quot;math inline&quot;&gt;$\lambda_j$&lt;/span&gt; 是&lt;span class=&quot;math inline&quot;&gt;$S$&lt;/span&gt; 的从大到小第&lt;span class=&quot;math inline&quot;&gt;$j$&lt;/span&gt; 个特征值。&lt;br /&gt;
+&lt;span class=&quot;math inline&quot;&gt;$X^\top X$&lt;/span&gt; 从大到小的特征值是&lt;span class=&quot;math inline&quot;&gt;$s_1^2,\ldots, s_d^2$&lt;/span&gt; 的话，&lt;span class=&quot;math inline&quot;&gt;$s_j^2 = n \lambda_j$&lt;/span&gt;.&lt;br /&gt;
+(因为&lt;span class=&quot;math inline&quot;&gt;$S= \frac{1}{n} X^\top X$&lt;/span&gt;. )&lt;br /&gt;
+Eckart–Young theorem 说让&lt;span class=&quot;math inline&quot;&gt;$\|X- X_r\|_F^2$&lt;/span&gt; 的最小值是&lt;span class=&quot;math inline&quot;&gt;$\sum_{j&gt;k} s^2_j$&lt;/span&gt;  。所以&lt;span class=&quot;math inline&quot;&gt;$\sum_{j&gt;k}\lambda^2_j$&lt;/span&gt; 是&lt;span class=&quot;math inline&quot;&gt;$\sum_{j&gt;k} s^2_j$&lt;/span&gt;  &lt;strong&gt;平均到n个样本&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;如果计算EVR 可以用&lt;span class=&quot;math inline&quot;&gt;$(\lambda_1 + \ldots + \lambda_r)/(\sum \lambda_j)$&lt;/span&gt;.  这个比率和用&lt;span class=&quot;math inline&quot;&gt;$s_j^2$&lt;/span&gt; 计算是一样的。&lt;/p&gt;
+&lt;p&gt;注意&lt;span class=&quot;math inline&quot;&gt;$X^\top X$&lt;/span&gt; 是&lt;span class=&quot;math inline&quot;&gt;$D^2$&lt;/span&gt; 对角线上的&lt;span class=&quot;math inline&quot;&gt;$s_j^2$&lt;/span&gt;,  不是&lt;span class=&quot;math inline&quot;&gt;$D$&lt;/span&gt; 的对角线上的&lt;span class=&quot;math inline&quot;&gt;$s_j$&lt;/span&gt;.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/SVM.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/SVM.html" />
+    <title>SVM</title>
+    <published>2026-12-09T15:52:08Z</published>
+    <updated>2026-12-09T15:52:08Z</updated>
+    <content type="html">&lt;p&gt;Scaling &lt;span class=&quot;math inline&quot;&gt;$\bm w$&lt;/span&gt; changes margin gap:&lt;br /&gt;
+margin gap:  &lt;span class=&quot;math inline&quot;&gt;$\frac{2}{\|w\|}$&lt;/span&gt;&lt;br /&gt;
+Scaling &lt;span class=&quot;math inline&quot;&gt;$\bm \lambda$&lt;/span&gt; will scale the gap by &lt;span class=&quot;math inline&quot;&gt;$1/\lambda$&lt;/span&gt;.&lt;/p&gt;
+&lt;p&gt;Scaling &lt;span class=&quot;math inline&quot;&gt;$\bm b, \bm w$&lt;/span&gt;  simutaneously does not change  sample&#x27;s geometric distance.&lt;br /&gt;
+geometric distance &lt;span class=&quot;math inline&quot;&gt;$\frac{\bm w ^\top \bm x +\bm b}{\|\bm w\|}$&lt;/span&gt;.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/LDA.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/LDA.html" />
+    <title>LDA</title>
+    <published>2026-12-09T15:52:08Z</published>
+    <updated>2026-12-09T15:52:08Z</updated>
+    <content type="html">&lt;p&gt;Every class &lt;span class=&quot;math inline&quot;&gt;$Y=1,\ldots, n$&lt;/span&gt; has the same covariance , but different mean &lt;span class=&quot;math inline&quot;&gt;$\mu$&lt;/span&gt;.&lt;/p&gt;
+&lt;p&gt;Gaussian likelihood of each class:&lt;br /&gt;
+&lt;span class=&quot;math inline&quot;&gt;$p(x|Y=j) =N(x; \mu_j; \Sigma)$&lt;/span&gt;&lt;br /&gt;
+priors: &lt;span class=&quot;math inline&quot;&gt;$\pi_j=P(y=j)$&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;以&lt;span class=&quot;math inline&quot;&gt;$\pi_j$&lt;/span&gt; 作为在第&lt;span class=&quot;math inline&quot;&gt;$j$&lt;/span&gt; 类中的先验概率，并且假设第j类中的分布是&lt;span class=&quot;math inline&quot;&gt;$N(x;\mu_j;\Sigma)$&lt;/span&gt;.&lt;br /&gt;
+那么&lt;span class=&quot;math inline&quot;&gt;$p(x\mid Y=j)\pi_j$&lt;/span&gt; 是在第&lt;span class=&quot;math inline&quot;&gt;$j$&lt;/span&gt; 类中出现&lt;span class=&quot;math inline&quot;&gt;$x$&lt;/span&gt; 的概率。&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/journals/2026_12_03.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/journals/2026_12_03.html" />
+    <title>2026_12_03</title>
+    <published>2026-12-09T15:52:08Z</published>
+    <updated>2026-12-09T15:52:08Z</updated>
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;&lt;span class=&quot;org-task task-todo&quot;&gt;&lt;span class=&quot;task-status&quot;&gt;TODO&lt;/span&gt; &lt;span class=&quot;task-title&quot;&gt;fix MILP&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/Notes/Bandit.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/Notes/Bandit.html" />
+    <title>Bandit</title>
+    <published>2026-11-23T12:55:25Z</published>
+    <updated>2026-11-23T14:50:01Z</updated>
+    <content type="html">&lt;p&gt;&lt;span class=&quot;math inline&quot;&gt;$\newcommand{\bm}{\mathbf}$&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;different ways of learning when model is not known:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;approach&lt;/th&gt;
+&lt;th&gt;state&lt;/th&gt;
+&lt;th&gt;probability&lt;/th&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;multi-armed bandit&lt;/td&gt;
+&lt;td&gt;x&lt;/td&gt;
+&lt;td&gt;x&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;o&lt;/td&gt;
+&lt;td&gt;x&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&quot;regret-&quot;&gt;Regret = &lt;span class=&quot;math inline&quot;&gt;$\rm \left( What\ I\ could\ (have\ expected\ to)\ have\ gained\ I\ knew\ \\ what\ is\  best \right)-$&lt;/span&gt;  &lt;span class=&quot;math inline&quot;&gt;$\rm what\ I\ have\ gained$&lt;/span&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Example.&lt;/strong&gt;  &lt;span class=&quot;math inline&quot;&gt;$q(1)\sim \rm {Bern}(0.1),\ q(2)\sim \rm {Bern}(0.5),\ q(3)\sim \rm {Bern}(0.6)$&lt;/span&gt;.&lt;br /&gt;
+However, I do not know the value (i.e. the reward). I acted &lt;span class=&quot;math inline&quot;&gt;$1,\ 2,\ 3$&lt;/span&gt; sequentially.&lt;br /&gt;
+As a result, the expected  value of my reward is &lt;div class=&quot;math inline&quot;&gt;$$\mathbb E {\left[q(1) + q(2) + q(3)\right]} = \mathbb E\left[q(1)\right] + \mathbb E[q(2)]  + \mathbb E[q(3)]= 0.1 + 0.5 + 0.6 = 1.2$$&lt;/div&gt;&lt;br /&gt;
+The expected value of reward of taking the action &lt;span class=&quot;math inline&quot;&gt;$3$&lt;/span&gt; sequentially for &lt;span class=&quot;math inline&quot;&gt;$3$&lt;/span&gt; times is&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\mathbb E[q(3) + q(3) + q(3)] = 1.8$$&lt;/div&gt;&lt;br /&gt;
+So my regret is&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$1.8 - 1.2 = 0.6.$$&lt;/div&gt;&lt;/p&gt;
+&lt;h2 id=&quot;contexual-bandits&quot;&gt;Contexual Bandits&lt;/h2&gt;
+&lt;p&gt;States &lt;span class=&quot;math inline&quot;&gt;$\{s_1, s_2\}$&lt;/span&gt;.&lt;br /&gt;
+Action &lt;span class=&quot;math inline&quot;&gt;$\{a_1, a_2\}$&lt;/span&gt;.&lt;/p&gt;
+&lt;div class=&quot;math block&quot;&gt;
+$$\phi(s_i, a_j) = (v_{1i},\  v_{2j})^\top$$
+&lt;/div&gt;
+&lt;div class=&quot;math block&quot;&gt;
+$$\phi(s_i, a_j) \begin{pmatrix} \theta_1 \\ \theta_2 \end{pmatrix} = v_1i \theta_1 + v_2j \theta_2$$
+&lt;/div&gt;
+&lt;p&gt;We want to solve (with minimal error) for &lt;span class=&quot;math inline&quot;&gt;$\theta_1, \theta_2$&lt;/span&gt; in&lt;br /&gt;
+&lt;span class=&quot;math inline&quot;&gt;$q(s,a) = \phi(s_i, a_j) \begin{pmatrix} \theta_1 \\ \theta_2 \end{pmatrix} = v_1i \theta_1 + v_2j \theta_2$&lt;/span&gt;.&lt;/p&gt;
+&lt;p&gt;This is a linear regression problem.&lt;/p&gt;
+&lt;p&gt;With ridge regression, we can find the solution is &lt;span class=&quot;math inline&quot;&gt;$A_a^{-1} b_a$&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;where&lt;/p&gt;
+&lt;p&gt;&lt;div class=&quot;math inline&quot;&gt;$$\begin{aligned} &amp;\bm A_a =(\bm I_2 + \sum^2_i\phi(s_i, a)\phi(s_i, a)^\top )= \bm I_2 + \phi(s_1, a)\phi(s_1, a) ^\top + \phi(s_2, a)\phi(s_i, a_j)^\top \\ 
+=&amp;\left(\bm I_2 + \begin{pmatrix} v_{1,\ a} v_{1,\ a} &amp; v_{1,\ a} v_{2,\ a} \\ v_{2,\ a}v_{1,\ a} &amp; v_{2,\ a} v_{2,\ a}\end{pmatrix}\right)\end{aligned}$$&lt;/div&gt; and&lt;br /&gt;
+&lt;span class=&quot;math inline&quot;&gt;$\bm b_a=  \sum^2_{i=1} \phi(s_i, a) r_i$&lt;/span&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/Notes/Nonlinear_Dimensionality_Reduction.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/Notes/Nonlinear_Dimensionality_Reduction.html" />
+    <title>Nonlinear Dimensionality Reduction</title>
+    <published>2026-11-23T06:27:19Z</published>
+    <updated>2026-11-23T14:39:56Z</updated>
+    <content type="html">&lt;h3 id=&quot;从点的距离重建原来点的坐标&quot;&gt;从点的距离，重建原来点的坐标&lt;/h3&gt;
+&lt;p&gt;&lt;span class=&quot;math inline&quot;&gt;$\newcommand{\bm}{\mathbf}$&lt;/span&gt;&lt;br /&gt;
+&lt;strong&gt;MDS, ISOMAP&lt;/strong&gt;   平方距离矩阵&lt;span class=&quot;math inline&quot;&gt;$\Delta$&lt;/span&gt; 的Gram matrix 是 &lt;span class=&quot;math inline&quot;&gt;$\bm B= -\frac{1}{2}\bm H\Delta\bm H$&lt;/span&gt;   . &lt;del&gt; MDS 输出的点的坐标是&lt;span class=&quot;math inline&quot;&gt;$\bm B$&lt;/span&gt; 的特征向量。&lt;/del&gt;   如果特征向量是&lt;span class=&quot;math inline&quot;&gt;$v_1, \ldots\ v_k$&lt;/span&gt;,   (k 一定会等于 rank B 因为&lt;span class=&quot;math inline&quot;&gt;$\bm B$&lt;/span&gt;  对称 ) 那么 &lt;div class=&quot;math inline&quot;&gt;$$\begin{pmatrix} \sqrt \lambda_1 v_1 \ \ldots\  \sqrt \lambda_k v_k  \end{pmatrix} = \Lambda_k^{1/2}V_k$$&lt;/div&gt; 的行 &lt;span class=&quot;math inline&quot;&gt;$p_1,\ \ldots, p_n$&lt;/span&gt; 构成了MDS还原出来的点。&lt;span class=&quot;math inline&quot;&gt;$d(v_i,\ v_j)\approx \Delta_{i,\ j}$&lt;/span&gt;.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;todo. 双中心化公式&lt;/li&gt;
+&lt;li&gt;
+&lt;h4 id=&quot;为什么距离能够还原&quot;&gt;为什么距离能够还原？&lt;/h4&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;
+&lt;p&gt;因为：&lt;/p&gt;
+&lt;div class=&quot;math block&quot;&gt;
+$$XX^T = V_r\Lambda_rV_r^T =B$$
+&lt;/div&gt;
+&lt;p&gt;而 (B) 是中心化后的 Gram matrix。&lt;/p&gt;
+&lt;p&gt;因此两个点之间的平方距离为：&lt;/p&gt;
+&lt;div class=&quot;math block&quot;&gt;
+$$d^2(x_i,x_j)=\|x_i-x_j\|^2 =B_{ii}+B_{jj}-2B_{ij}$$
+&lt;/div&gt;
+&lt;p&gt;根据双中心化公式，这恰好等于：&lt;/p&gt;
+&lt;div class=&quot;math block&quot;&gt;
+$$\boxed{d^2(x_i,x_j)=\Delta_{ij}}$$
+&lt;/div&gt;
+&lt;p&gt;所以：&lt;/p&gt;
+&lt;div class=&quot;math block&quot;&gt;
+$$\boxed{d(x_i,x_j)=\sqrt{\Delta_{ij}}}$$
+&lt;/div&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;strong&gt;ISOMAP&lt;/strong&gt; 曲面上点的测地距离当成图距离。&lt;br /&gt;
+用图上的最短距离估计测地距离。&lt;br /&gt;
+用图的similarity matrix 通过 BDS 得到低维的点。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Local reconstruction&lt;/strong&gt; After projection, you want to preserve the linear combination. Negative weights means target is outside the convex hull of given vectors forming the linear combination (i.e. &lt;em&gt;neighbors&lt;/em&gt;).&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/Notes/Map__MLE.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/Notes/Map__MLE.html" />
+    <title>Map, MLE</title>
+    <published>2026-11-23T06:27:19Z</published>
+    <updated>2026-11-23T06:27:19Z</updated>
+    <content type="html">&lt;h1 id=&quot;precision-and-sensitivity&quot;&gt;Precision and Sensitivity&lt;/h1&gt;
+&lt;p&gt;Sensitivity is the rate in which we find the positive (e.g. a disease). False positive is not cared about.&lt;/p&gt;
+&lt;p&gt;Precision is the rate in which we find the true positive.&lt;/p&gt;
+&lt;h1 id=&quot;beyes-classifier&quot;&gt;Beyes Classifier&lt;/h1&gt;
+&lt;p&gt;Learning:  Learning is done by computing &lt;span class=&quot;math inline&quot;&gt;$P(y|{ x})$&lt;/span&gt;, where &lt;span class=&quot;math inline&quot;&gt;$x$&lt;/span&gt; is the data.&lt;br /&gt;
+Classifying: &lt;span class=&quot;math inline&quot;&gt;$P(x^*|y)$&lt;/span&gt; where &lt;span class=&quot;math inline&quot;&gt;$x$&lt;/span&gt; is the new data.&lt;/p&gt;
+&lt;p&gt;How these probability computations are done? By MLE. TO be specific,...&lt;/p&gt;
+&lt;p&gt;For an event&lt;/p&gt;
+&lt;p&gt;&lt;span class=&quot;math inline&quot;&gt;$p(y=c)= \frac{\sum^M_{i=1} \mathbb I [y^{(i)} = c ]  }{M}  \quad c \in \{1,2\}$&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;平均有多少个样本落在类别 c 中。&lt;/p&gt;
+&lt;h1 id=&quot;maximal-likelihood&quot;&gt;Maximal Likelihood&lt;/h1&gt;
+&lt;p&gt;Functions are convex =&amp;gt; derivative = 0 means global manimum&lt;/p&gt;
+&lt;p&gt;TODO. proof of gaussian distribution&#x27;s ML estimation.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;A1Q2&lt;/em&gt;  用来估计的是三个iid随机变量。实际上是一个随机变量。&lt;/p&gt;
+&lt;h1 id=&quot;regression&quot;&gt;Regression&lt;/h1&gt;
+&lt;p&gt;How is noise defined -- when we have done the regression knowing the &lt;span class=&quot;math inline&quot;&gt;$w$&lt;/span&gt;, is noise known?&lt;/p&gt;
+&lt;p&gt;噪音的参数是依赖于误差&lt;span class=&quot;math inline&quot;&gt;$r$&lt;/span&gt; 的。&lt;/p&gt;
+&lt;h1 id=&quot;后验分布&quot;&gt;后验分布&lt;/h1&gt;
+&lt;p&gt;参数&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 的后验分布的密度是 &lt;span class=&quot;math inline&quot;&gt;$P(\theta |D)$&lt;/span&gt;。 这个是参数的分布&lt;/p&gt;
+&lt;div class=&quot;math block&quot;&gt;
+$$P(\theta |D ) = \frac{P(D \mid \theta) P(\theta)}{P(D)}$$
+&lt;/div&gt;
+&lt;p&gt;&lt;span class=&quot;math inline&quot;&gt;$P(D)$&lt;/span&gt; 的定义是样本密度。类似于 &lt;a href=&quot;/Notes/Map__MLE.html#beyes-classifier&quot; class=&quot;internal-link&quot;&gt;Map, MLE&lt;/a&gt; 中的“平均有多少个样本落在类别 c 中”。&lt;/p&gt;
+&lt;h1 id=&quot;后验预测&quot;&gt;后验预测 &lt;span class=&quot;math inline&quot;&gt;$P(x^\star \mid \theta )$&lt;/span&gt;&lt;/h1&gt;
+&lt;p&gt;这只是给定参数&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 的&lt;span class=&quot;math inline&quot;&gt;$x$&lt;/span&gt;.  （意思是 &lt;span class=&quot;math inline&quot;&gt;$P(X = x^\star \mid \theta)$&lt;/span&gt; , &lt;span class=&quot;math inline&quot;&gt;$X$&lt;/span&gt; 有一个参数是&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt;. 的分布）&lt;/p&gt;
+&lt;p&gt;后验估计: &lt;div class=&quot;math inline&quot;&gt;$$p(x^\star | D) = \int P(x^\star \mid \theta)P(\theta |D)d\theta$$&lt;/div&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;prior 的初始参数怎么选都可以吗？&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h1 id=&quot;map-和后验分布区别&quot;&gt;MAP 和后验分布区别&lt;/h1&gt;
+&lt;p&gt;后验分布是一个分布。MAP 是求出一个参数的数字。&lt;/p&gt;
+&lt;p&gt;Example:  可以算这个 &lt;span class=&quot;math inline&quot;&gt;$y$&lt;/span&gt; 的后验分布&lt;br /&gt;
+&lt;a href=&quot;/Pasted image 20260925223707.png&quot;&gt;&lt;img class=&quot;bodyimg&quot; src=&quot;/Pasted image 20260925223707.png&quot;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h1 id=&quot;svm&quot;&gt;SVM&lt;/h1&gt;
+&lt;p&gt;Why should we penalize the weight ？&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-python&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class=&quot;c1&quot;&gt;# step size for the sliding window&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;step&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;4&lt;/span&gt;
+
+&lt;span class=&quot;c1&quot;&gt;# extract window patches with step size of 4&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;patches&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;skimage&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;util&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;view_as_windows&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;testimg&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;19&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;19&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;step&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;step&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;psize&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;patches&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;shape&lt;/span&gt;
+
+&lt;span class=&quot;c1&quot;&gt;# collapse the first 2 dimensions&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;patches2&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;patches&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;reshape&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;((&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;psize&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;*&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;psize&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;],&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;psize&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;2&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;],&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;psize&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;3&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;]))&lt;/span&gt;
+&lt;span class=&quot;nb&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;patches2&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;shape&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+
+&lt;span class=&quot;c1&quot;&gt;# histogram equalize patches (improves contrast)&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;patches3&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;empty&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;patches2&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;shape&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+&lt;span class=&quot;k&quot;&gt;for&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;i&lt;/span&gt; &lt;span class=&quot;ow&quot;&gt;in&lt;/span&gt; &lt;span class=&quot;nb&quot;&gt;range&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;patches2&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;shape&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;]):&lt;/span&gt;
+    &lt;span class=&quot;n&quot;&gt;patches3&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,:,:]&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;skimage&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;exposure&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;equalize_hist&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;patches2&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,:,:])&lt;/span&gt;
+
+&lt;span class=&quot;c1&quot;&gt;# extract features&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;newXf&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;extract_features&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;patches3&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+&lt;/pre&gt;&lt;/div&gt;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;view_as_windows extract  图像，通过滑动窗口。大小19&lt;span class=&quot;math inline&quot;&gt;$\times$&lt;/span&gt; 19&lt;br /&gt;
+pateches.shape   「原本」的形状&lt;br /&gt;
+patches.reshape 重新塑形。 （应该是自动判断前两个怎么collapse？）&lt;br /&gt;
+每个 &lt;code&gt;patches2[i,:,:]&lt;/code&gt; 是一个小patch.&lt;br /&gt;
+patches2 第一个维度是什么：是所有patch 的数量&lt;/p&gt;
+&lt;p&gt;patches 前两个维度是什么？num_y_win (y方向窗口数量) 和 num_x_win (x方向窗口数量)。&lt;br /&gt;
+num_y_win  窗口上下滑动一共能产生多少行窗口&lt;br /&gt;
+num_x_win 窗口左右滑动一共能产生多少行窗口&lt;/p&gt;
+&lt;h1 id=&quot;后验分布-1&quot;&gt;后验分布&lt;/h1&gt;
+&lt;h1 id=&quot;maximum-a-posterior&quot;&gt;Maximum a posterior&lt;/h1&gt;
+&lt;p&gt;如果在&lt;span class=&quot;math inline&quot;&gt;$\theta=t$&lt;/span&gt; 时，数据&lt;span class=&quot;math inline&quot;&gt;$D$&lt;/span&gt; 有分布&lt;span class=&quot;math inline&quot;&gt;$p(D|\theta =t)$&lt;/span&gt;. 并且我们也假设知道&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 是什么分布。那么MAP 就是计算&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\arg \max_\theta p(\theta = t|D=x) = \arg \max_\theta \frac{p(D=x \mid \theta =t)p(\theta =t)}{\displaystyle\sum_s p(D=x|\theta=s)}$$&lt;/div&gt;&lt;br /&gt;
+[修改] &lt;strong&gt;实际上&lt;/strong&gt; 分母和&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 没关系，所以只要最大化分子就可以&lt;/p&gt;
+&lt;div class=&quot;math block&quot;&gt;
+$$\arg \max_\theta p(\theta = t|D=x) = \arg \max_\theta p(D=x \mid \theta =t)p(\theta =t)$$
+&lt;/div&gt;
+&lt;p&gt;ML是反过来P 中 的 &lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 和&lt;span class=&quot;math inline&quot;&gt;$D$&lt;/span&gt;&lt;/p&gt;
+&lt;h1 id=&quot;posterior-estimation&quot;&gt;Posterior Estimation&lt;/h1&gt;
+&lt;p&gt;用全部后验分布的全部概率产生的结果加权平均（？）&lt;/p&gt;
+&lt;h1 id=&quot;bernoulli-update&quot;&gt;Bernoulli Update&lt;/h1&gt;
+&lt;p&gt;一开始的先验是关于参数&lt;span class=&quot;math inline&quot;&gt;$\pi$&lt;/span&gt; 的beta分布。&lt;br /&gt;
+结果是一个伯努利分布中参数 &lt;span class=&quot;math inline&quot;&gt;$\pi$&lt;/span&gt; 的分布。&lt;/p&gt;
+&lt;h1 id=&quot;k-means&quot;&gt;K-means&lt;/h1&gt;
+&lt;p&gt;&lt;span class=&quot;math inline&quot;&gt;$\pi_k$&lt;/span&gt; 观察到第k堆的概率。这是一个隐变量 &lt;span class=&quot;math inline&quot;&gt;$Z= k$&lt;/span&gt;  的概率。&lt;/p&gt;
+&lt;p&gt;观察到向量&lt;span class=&quot;math inline&quot;&gt;$x_i$&lt;/span&gt; 的条件下，在第&lt;span class=&quot;math inline&quot;&gt;$k$&lt;/span&gt; 堆的概率：&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\gamma_{ik} = P(Z= k\mid x_i )$$&lt;/div&gt;&lt;br /&gt;
+因为一个空间所有样本概率总和为&lt;span class=&quot;math inline&quot;&gt;$1$&lt;/span&gt;, 所以&lt;div class=&quot;math inline&quot;&gt;$$\sum_k \gamma_{ik} = 1. \tag{1}$$&lt;/div&gt;&lt;/p&gt;
+&lt;h2 id=&quot;k-means---soft-assignment&quot;&gt;K means - Soft Assignment&lt;/h2&gt;
+&lt;p&gt;&lt;span class=&quot;math inline&quot;&gt;$Z = k \mid x_i$&lt;/span&gt;  不是一个常数(即，不在任意一点概率是1)。&lt;/p&gt;
+&lt;p&gt;&lt;span class=&quot;math inline&quot;&gt;$Z \sim N(\mu_k^{(0)}, \sigma_k^{(0)})$&lt;/span&gt; 时&lt;br /&gt;
+E-M step 可以更新&lt;span class=&quot;math inline&quot;&gt;$\mu_k$&lt;/span&gt; 和&lt;span class=&quot;math inline&quot;&gt;$\sigma_k$&lt;/span&gt;.  分别有一个公式……&lt;/p&gt;
+&lt;h2 id=&quot;hard-assignment&quot;&gt;Hard Assignment&lt;/h2&gt;
+&lt;p&gt;&lt;span class=&quot;math inline&quot;&gt;$\gamma_{ik} \in \{0,\ 1\}$&lt;/span&gt;  。更新后的中心是一堆中所有点的平均&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\mu_{k}^{(1)}=\frac{\sum \gamma_{ik} x_i}{\sum_i\gamma_{ik}} =\frac{\sum_{i在第k堆中} x_i}{\sum_{i 在第k堆中} 1}$$&lt;/div&gt;&lt;/p&gt;
+&lt;h2 id=&quot;mle-和-map-区别&quot;&gt;MLE 和 MAP 区别&lt;/h2&gt;
+&lt;h3 id=&quot;1-极大似然估计mle&quot;&gt;1. 极大似然估计（MLE）&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;不需要先验（No Prior）&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;基本逻辑&lt;/strong&gt;：只关注当前观察到的数据 &lt;span class=&quot;math inline&quot;&gt;$x$&lt;/span&gt;。它假设参数 &lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 是一个固定但未知的真实常数，寻找能使数据 &lt;span class=&quot;math inline&quot;&gt;$x$&lt;/span&gt; 出现概率（似然 &lt;span class=&quot;math inline&quot;&gt;$p(x \mid \theta)$&lt;/span&gt;）最大的那个 &lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;数学表示&lt;/strong&gt;：&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\hat{\theta}_{\text{MLE}} = \arg\max_{\theta} p(x \mid \theta)$$&lt;/div&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;2-后验估计例如-最大后验估计-map&quot;&gt;2. 后验估计（例如 最大后验估计 MAP）&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;必须需要先验（Requires Prior）&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;基本逻辑&lt;/strong&gt;：基于贝叶斯学派的观点，参数 &lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 本身也是一个随机变量，在观察到数据之前我们就对它有一定的认知或倾向（先验分布 &lt;span class=&quot;math inline&quot;&gt;$p(\theta)$&lt;/span&gt;）。后验估计通过贝叶斯公式将“先验”与“数据似然”结合，寻找使&lt;strong&gt;后验概率&lt;/strong&gt; &lt;span class=&quot;math inline&quot;&gt;$p(\theta \mid x)$&lt;/span&gt; 最大的 &lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;数学表示&lt;/strong&gt;：&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\hat{\theta}_{\text{MAP}} = \arg\max_{\theta} p(\theta \mid x) = \arg\max_{\theta} \left[ \underbrace{p(x \mid \theta)}_{\text{似然}} \cdot \underbrace{p(\theta)}_{\text{先验}} \right]$$&lt;/div&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;总结对比&quot;&gt;总结对比&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;MLE&lt;/strong&gt; = 纯粹看数据（&lt;span class=&quot;math inline&quot;&gt;$\text{数据似然}$&lt;/span&gt;）&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;后验估计（MAP）&lt;/strong&gt; = 数据 + 经验（&lt;span class=&quot;math inline&quot;&gt;$\text{数据似然} \times \text{先验概率}$&lt;/span&gt;）&lt;br /&gt;
+当先验分布 &lt;span class=&quot;math inline&quot;&gt;$p(\theta)$&lt;/span&gt; 是均匀分布（即对所有可能的 &lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 不偏不倚，等概率看待）时，MAP 的计算结果就会退化为与 MLE 完全一致。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h1 id=&quot;full-posterior-distribution-vs-map&quot;&gt;Full Posterior distribution vs. MAP&lt;/h1&gt;
+&lt;p&gt;&lt;a href=&quot;/Pasted image 20261002141258.png&quot;&gt;&lt;img class=&quot;bodyimg&quot; src=&quot;/Pasted image 20261002141258.png&quot;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;class 1 with probability &lt;span class=&quot;math inline&quot;&gt;$p$&lt;/span&gt;&lt;br /&gt;
+class  2 with probability &lt;span class=&quot;math inline&quot;&gt;$1-p$&lt;/span&gt;&lt;br /&gt;
+The ratio is &lt;span class=&quot;math inline&quot;&gt;$\frac{p}{1 - p}$&lt;/span&gt;.&lt;br /&gt;
+if both in the form exp, then &lt;span class=&quot;math inline&quot;&gt;$\log p/(1-p) = \log (exp (\cdot)) = \cdot$&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;/Pasted image 20261002204030.png&quot;&gt;&lt;img class=&quot;bodyimg&quot; src=&quot;/Pasted image 20261002204030.png&quot;&gt;&lt;/a&gt;&lt;br /&gt;
+不太明白：求出来likelihood ，但是不知道参数是什么。用MLE 来计算吗？&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/journals/2026_11_20.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/journals/2026_11_20.html" />
+    <title>2026_11_20</title>
+    <published>2026-11-20T06:23:07Z</published>
+    <updated>2026-11-23T06:27:19Z</updated>
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;&lt;span class=&quot;org-task task-done&quot;&gt;&lt;span class=&quot;task-status&quot;&gt;DONE&lt;/span&gt; &lt;span class=&quot;task-title&quot;&gt;see the folder&lt;/span&gt;&lt;/span&gt;&lt;details class=&quot;task-logbook&quot;&gt;&lt;summary&gt;⏱ 1h 7m · 1 entry&lt;/summary&gt;&lt;ul class=&quot;logbook-rows&quot;&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-20 Fri 13:15:19&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-20 Fri 14:23:04&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;1h 7m 45s&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;org-task task-done&quot;&gt;&lt;span class=&quot;task-status&quot;&gt;DONE&lt;/span&gt; &lt;span class=&quot;task-title&quot;&gt;&lt;code&gt;evaluate&lt;/code&gt;&lt;/span&gt;&lt;/span&gt;&lt;details class=&quot;task-logbook&quot;&gt;&lt;summary&gt;⏱ 20m · 2 entries&lt;/summary&gt;&lt;ul class=&quot;logbook-rows&quot;&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-20 Fri 22:58:23&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-20 Fri 23:18:47&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;20m 24s&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-20 Fri 23:18:50&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-20 Fri 23:18:51&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;1s&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;org-task task-todo&quot;&gt;&lt;span class=&quot;task-status&quot;&gt;TODO&lt;/span&gt; &lt;span class=&quot;task-title&quot;&gt;network&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;org-task task-todo&quot;&gt;&lt;span class=&quot;task-status&quot;&gt;TODO&lt;/span&gt; &lt;span class=&quot;task-title&quot;&gt;ucb bound for linucb&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;org-task task-done&quot;&gt;&lt;span class=&quot;task-status&quot;&gt;DONE&lt;/span&gt; &lt;span class=&quot;task-title&quot;&gt;run once something about image&lt;/span&gt;&lt;/span&gt;&lt;details class=&quot;task-logbook&quot;&gt;&lt;summary&gt;⏱ 22m · 3 entries&lt;/summary&gt;&lt;ul class=&quot;logbook-rows&quot;&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-20 Fri 14:59:48&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-20 Fri 15:22:40&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;22m 52s&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-20 Fri 16:21:35&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-20 Fri 16:21:37&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;2s&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-20 Fri 16:21:39&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-20 Fri 16:21:39&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;0s&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/li&gt;
+&lt;li&gt;TIL you can change hyper-parameters.&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/journals/2026_11_19.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/journals/2026_11_19.html" />
+    <title>2026_11_19</title>
+    <published>2026-11-19T13:49:01Z</published>
+    <updated>2026-11-19T17:09:48Z</updated>
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;&lt;span class=&quot;org-task task-done&quot;&gt;&lt;span class=&quot;task-status&quot;&gt;DONE&lt;/span&gt; &lt;span class=&quot;task-title&quot;&gt;compare baseline &amp;amp; my solver. understand by manually getting the code to work&lt;/span&gt;&lt;/span&gt;&lt;details class=&quot;task-logbook&quot;&gt;&lt;summary&gt;⏱ 55m · 2 entries&lt;/summary&gt;&lt;ul class=&quot;logbook-rows&quot;&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-19 Thu 20:52:57&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-19 Thu 21:48:50&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;55m 53s&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-19 Thu 21:48:54&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-19 Thu 21:48:55&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;1s&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;ul&gt;
+&lt;li&gt;will need to establish a better way to evaluate baseline and improved greedy method.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/journals/2026_11_18.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/journals/2026_11_18.html" />
+    <title>2026_11_18</title>
+    <published>2026-11-17T16:10:57Z</published>
+    <updated>2026-11-18T14:21:42Z</updated>
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;today i read about the red eye and blue eye puzzle. the invalid reasoning might be: the assumption requires the condition that  the blue eyed person does not see other blue eyed people. so seems the induction step cannot be completed&lt;/li&gt;
+&lt;li&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+  </entry>
+</feed>
