@@ -63,24 +63,23 @@
 </ul>
 <h3 id="pg-with-baseline">PG with Baseline</h3>
 <p>在某一个状态选择一个动作的概率的对数梯度期望值为0.<br />
-这里有两个随机变量：状态<span class="math inline">$S$</span> 和动作<span class="math inline">$A$</span> 。</p>
-<div class="math block">
-$$\mathbb E_{A \sim \pi(A\mid S)}[\nabla_\theta \log \pi_\theta(A, S) \mid \theta]=\sum_s\mathbb E[\nabla_\theta \log \pi_\theta(A \mid S) \mid \theta, S=s]P(S=s)$$
-</div>
-<p>[^1]<br />
-这里<span class="math inline">$S=s$</span> 的概率不假设和<span class="math inline">$\theta$</span> 无关。但即使有关，也不影响它<strong>不是</strong>要求梯度的对象的一部分。</p>
+这里有两个随机变量：状态<span class="math inline">$S$</span> 和动作<span class="math inline">$A$</span> 。<br />
+<div class="math inline">$$\mathbb E_{A \sim \pi(A\mid S)}[\nabla_\theta \log \pi_\theta(A, S) \mid \theta]=\sum_s\mathbb E[\nabla_\theta \log \pi_\theta(A \mid S) \mid \theta, S=s]P(S=s)$$</div><br />
+<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup></p>
+<p>这里<span class="math inline">$S=s$</span> 的概率不假设和<span class="math inline">$\theta$</span> 无关。但即使有关，也不影响它<strong>不是</strong>要求梯度的对象的一部分。</p>
 <p><span class="math inline">$E[\nabla_\theta \log \pi_\theta(A \mid S) \mid \theta, S=s] =\sum_a \nabla_\theta \log \pi_\theta(A=a|s) \pi_\theta(A\mid s) =\sum \nabla_\theta  \pi_\theta(A\mid s)=\nabla_\theta\sum\pi_\theta(A\mid s)=\nabla_\theta 1=0$</span></p>
 <p>所以<br />
 <div class="math inline">$$\mathbb E[\nabla_\theta \log \pi_\theta(A, S) \mid \theta]=0$$</div><br />
 所以可以从<span class="math inline">$\nabla_\theta \mathbb E[G_\tau]$</span> 中减去任意的 <span class="math inline">$E[\nabla_\theta \log \pi_\theta(A, S) B(S)]$</span> ，而不改变期望值 。</p>
 <p>这里的<span class="math inline">$P(S=s)$</span> <strong>不是求梯度的对象的一部分</strong> 。（大概是构成概率的权重）。</p>
-<div class="math block">
-$$\nabla_\theta \mathbb E[ \log \pi_\theta(A, S) \mid \theta]=0$$也等于0是因为policy gradient theorem.
-
-
-
-[^1]: 这个期望是对什么取的，$A$ 和 $S$ 有什么关系:可以理解为假设S的密度函数是$d^\theta(s)$ ，那么$A \mid S$ 的条件密度为$\pi^\theta(a\mid s)$ . 所以期望是对$p(S=s, A=s) = \pi^\theta(a\mid s) d^\theta(s)$ 这个分布来取的。实际上一个轨迹下一个动作是取决于上一个状态的，所以好像以上一个状态的条件期望就足够了。因此看起来可以如下推到得到baseline需要的结果：对这个分布，$\nabla_\theta\mathbb E[R(A,S) | S] =\sum_{a,s,s^\prime} R(s') \nabla_\theta \pi^\theta(a\mid S) = \sum_{a,s,s^\prime} R(s')  \log(\pi^\theta(a\mid S))\pi^\theta(a\mid S)=\mathbb E[R(A,S)\nabla_\theta \pi^\theta(a\mid S) | S]$   。当$R(A,S)=1$, $$\mathbb E[\nabla_\theta \pi^\theta(a\mid S)|S]=\nabla_\theta \mathbb E[1 \mid S] =0$$
-</div>
+<p><div class="math inline">$$\nabla_\theta \mathbb E[ \log \pi_\theta(A, S) \mid \theta]=0$$</div>也等于0是因为policy gradient theorem.</p>
+<hr class="footnotes-sep" />
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>这个期望是对什么取的，<span class="math inline">$A$</span> 和 <span class="math inline">$S$</span> 有什么关系:可以理解为假设S的密度函数是<span class="math inline">$d^\theta(s)$</span> ，那么<span class="math inline">$A \mid S$</span> 的条件密度为<span class="math inline">$\pi^\theta(a\mid s)$</span> . 所以期望是对<span class="math inline">$p(S=s, A=s) = \pi^\theta(a\mid s) d^\theta(s)$</span> 这个分布来取的。实际上一个轨迹下一个动作是取决于上一个状态的，所以好像以上一个状态的条件期望就足够了。因此看起来可以如下推到得到baseline需要的结果：对这个分布，<span class="math inline">$\nabla_\theta\mathbb E[R(A,S) | S] =\sum_{a,s,s^\prime} R(s') \nabla_\theta \pi^\theta(a\mid S) = \sum_{a,s,s^\prime} R(s')  \log(\pi^\theta(a\mid S))\pi^\theta(a\mid S)=\mathbb E[R(A,S)\nabla_\theta \pi^\theta(a\mid S) | S]$</span>   。当<span class="math inline">$R(A,S)=1$</span>, <div class="math inline">$$\mathbb E[\nabla_\theta \pi^\theta(a\mid S)|S]=\nabla_\theta \mathbb E[1 \mid S] =0$$</div> <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
 
     
     <div class="index"><a href="/">↑ up</a></div>
