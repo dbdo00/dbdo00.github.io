@@ -3,7 +3,7 @@
   <title>dbdo notes</title>
   <id>https://dbdo00.github.io/</id>
   <link href="https://dbdo00.github.io/atom.xml" rel="self" />
-  <updated>2026-12-13T04:25:35.502138Z</updated>
+  <updated>2026-12-13T06:09:09.193234Z</updated>
   <generator uri="https://github.com/llimllib/obsidian_notes/" version="1.0">
     Obsidian Notes
   </generator>
@@ -13,7 +13,7 @@
     <link type="text/html" href="https://dbdo00.github.io/Policy_Gradient.html" />
     <title>Policy Gradient</title>
     <published>2026-12-11T16:43:23Z</published>
-    <updated>2026-12-13T04:25:12Z</updated>
+    <updated>2026-12-13T06:08:49Z</updated>
     <content type="html">&lt;p&gt;Policy gradient 中，我们直接参数化policy &lt;span class=&quot;math inline&quot;&gt;$\pi_\theta(a|s)$&lt;/span&gt;  , 然后优化它。&lt;/p&gt;
 &lt;p&gt;目标是&lt;span class=&quot;math inline&quot;&gt;$\mathbb E^{\pi_\theta}[G_\tau ]$&lt;/span&gt; 这里的&lt;span class=&quot;math inline&quot;&gt;$\tau$&lt;/span&gt; 是整个&lt;strong&gt;轨迹&lt;/strong&gt;，不是到某一步的收益。&lt;/p&gt;
 &lt;p&gt;通过 log trick ， 我们可以改写&lt;span class=&quot;math inline&quot;&gt;$\mathbb E[G_\tau]$&lt;/span&gt; 为每一步动作 &lt;span class=&quot;math inline&quot;&gt;$\pi_\theta(a_t \mid s_t)$&lt;/span&gt;  的期望，而不是&lt;span class=&quot;math inline&quot;&gt;$P^{\pi_\theta}(\tau)$&lt;/span&gt; （整条轨迹的概率）的，后者需要整条轨迹不好算.&lt;br /&gt;
@@ -35,7 +35,6 @@
 这里有两个随机变量：状态&lt;span class=&quot;math inline&quot;&gt;$S$&lt;/span&gt; 和动作&lt;span class=&quot;math inline&quot;&gt;$A$&lt;/span&gt; 。&lt;br /&gt;
 &lt;div class=&quot;math inline&quot;&gt;$$\mathbb E_{A \sim \pi(A\mid S)}[\nabla_\theta \log \pi_\theta(A, S) \mid \theta]=\sum_s\mathbb E[\nabla_\theta \log \pi_\theta(A \mid S) \mid \theta, S=s]P(S=s)$$&lt;/div&gt;&lt;br /&gt;
 &lt;sup class=&quot;footnote-ref&quot;&gt;&lt;a href=&quot;#fn1&quot; id=&quot;fnref1&quot;&gt;[1]&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
-&lt;p&gt;这里&lt;span class=&quot;math inline&quot;&gt;$S=s$&lt;/span&gt; 的概率不假设和&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 无关。但即使有关，也不影响它&lt;strong&gt;不是&lt;/strong&gt;要求梯度的对象的一部分。&lt;/p&gt;
 &lt;p&gt;&lt;span class=&quot;math inline&quot;&gt;$E[\nabla_\theta \log \pi_\theta(A \mid S) \mid \theta, S=s] =\sum_a \nabla_\theta \log \pi_\theta(A=a|s) \pi_\theta(A\mid s) =\sum \nabla_\theta  \pi_\theta(A\mid s)=\nabla_\theta\sum\pi_\theta(A\mid s)=\nabla_\theta 1=0$&lt;/span&gt;&lt;/p&gt;
 &lt;p&gt;所以&lt;br /&gt;
 &lt;div class=&quot;math inline&quot;&gt;$$\mathbb E[\nabla_\theta \log \pi_\theta(A, S) \mid \theta]=0$$&lt;/div&gt;&lt;br /&gt;
@@ -45,7 +44,8 @@
 &lt;hr class=&quot;footnotes-sep&quot; /&gt;
 &lt;section class=&quot;footnotes&quot;&gt;
 &lt;ol class=&quot;footnotes-list&quot;&gt;
-&lt;li id=&quot;fn1&quot; class=&quot;footnote-item&quot;&gt;&lt;p&gt;这个期望是对什么取的，&lt;span class=&quot;math inline&quot;&gt;$A$&lt;/span&gt; 和 &lt;span class=&quot;math inline&quot;&gt;$S$&lt;/span&gt; 有什么关系:可以理解为假设S的密度函数是&lt;span class=&quot;math inline&quot;&gt;$d^\theta(s)$&lt;/span&gt; ，那么&lt;span class=&quot;math inline&quot;&gt;$A \mid S$&lt;/span&gt; 的条件密度为&lt;span class=&quot;math inline&quot;&gt;$\pi^\theta(a\mid s)$&lt;/span&gt; . 所以期望是对&lt;span class=&quot;math inline&quot;&gt;$p(S=s, A=s) = \pi^\theta(a\mid s) d^\theta(s)$&lt;/span&gt; 这个分布来取的。实际上一个轨迹下一个动作是取决于上一个状态的，所以好像以上一个状态的条件期望就足够了。因此看起来可以如下推到得到baseline需要的结果：对这个分布，&lt;span class=&quot;math inline&quot;&gt;$\nabla_\theta\mathbb E[R(A,S) | S] =\sum_{a,s,s^\prime} R(s&#x27;) \nabla_\theta \pi^\theta(a\mid S) = \sum_{a,s,s^\prime} R(s&#x27;)  \log(\pi^\theta(a\mid S))\pi^\theta(a\mid S)=\mathbb E[R(A,S)\nabla_\theta \pi^\theta(a\mid S) | S]$&lt;/span&gt;   。当&lt;span class=&quot;math inline&quot;&gt;$R(A,S)=1$&lt;/span&gt;, &lt;div class=&quot;math inline&quot;&gt;$$\mathbb E[\nabla_\theta \pi^\theta(a\mid S)|S]=\nabla_\theta \mathbb E[1 \mid S] =0$$&lt;/div&gt; &lt;a href=&quot;#fnref1&quot; class=&quot;footnote-backref&quot;&gt;↩︎&lt;/a&gt;&lt;/p&gt;
+&lt;li id=&quot;fn1&quot; class=&quot;footnote-item&quot;&gt;&lt;p&gt;这个期望是对什么取的，&lt;span class=&quot;math inline&quot;&gt;$A$&lt;/span&gt; 和 &lt;span class=&quot;math inline&quot;&gt;$S$&lt;/span&gt; 有什么关系:可以理解为假设S的密度函数是&lt;span class=&quot;math inline&quot;&gt;$d^\theta(s)$&lt;/span&gt; ，那么&lt;span class=&quot;math inline&quot;&gt;$A \mid S$&lt;/span&gt; 的条件密度为&lt;span class=&quot;math inline&quot;&gt;$\pi^\theta(a\mid s)$&lt;/span&gt; . 所以期望是对&lt;span class=&quot;math inline&quot;&gt;$p(S=s, A=s) = \pi^\theta(a\mid s) d^\theta(s)$&lt;/span&gt; 这个分布来取的。实际上一个轨迹下一个动作是取决于上一个状态的，所以好像以上一个状态的条件期望就足够了。因此看起来可以如下推到得到baseline需要的结果：对这个分布，&lt;span class=&quot;math inline&quot;&gt;$\nabla_\theta\mathbb E[R(A,S) | S] =\sum_{a,s,s^\prime} R(s&#x27;) \nabla_\theta \pi^\theta(a\mid S) = \sum_{a,s,s^\prime} R(s&#x27;)  \log(\pi^\theta(a\mid S))\pi^\theta(a\mid S)=\mathbb E[R(A,S)\nabla_\theta \pi^\theta(a\mid S) | S]$&lt;/span&gt;   。当&lt;span class=&quot;math inline&quot;&gt;$R(A,S)=1$&lt;/span&gt;, &lt;div class=&quot;math inline&quot;&gt;$$\mathbb E[\nabla_\theta \pi^\theta(a\mid S)|S]=\nabla_\theta \mathbb E[1 \mid S] =0$$&lt;/div&gt;&lt;br /&gt;
+这里&lt;span class=&quot;math inline&quot;&gt;$S=s$&lt;/span&gt; 的概率不假设和&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 无关。但即使有关，也不影响它&lt;strong&gt;不是&lt;/strong&gt;要求梯度的对象的一部分。 &lt;a href=&quot;#fnref1&quot; class=&quot;footnote-backref&quot;&gt;↩︎&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
 &lt;/section&gt;
