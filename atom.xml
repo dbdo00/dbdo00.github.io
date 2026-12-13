@@ -3,7 +3,7 @@
   <title>dbdo notes</title>
   <id>https://dbdo00.github.io/</id>
   <link href="https://dbdo00.github.io/atom.xml" rel="self" />
-  <updated>2026-12-13T04:22:47.877989Z</updated>
+  <updated>2026-12-13T04:23:41.013569Z</updated>
   <generator uri="https://github.com/llimllib/obsidian_notes/" version="1.0">
     Obsidian Notes
   </generator>
@@ -13,7 +13,7 @@
     <link type="text/html" href="https://dbdo00.github.io/Policy_Gradient.html" />
     <title>Policy Gradient</title>
     <published>2026-12-11T16:43:23Z</published>
-    <updated>2026-12-13T04:22:27Z</updated>
+    <updated>2026-12-13T04:23:23Z</updated>
     <content type="html">&lt;p&gt;Policy gradient 中，我们直接参数化policy &lt;span class=&quot;math inline&quot;&gt;$\pi_\theta(a|s)$&lt;/span&gt;  , 然后优化它。&lt;/p&gt;
 &lt;p&gt;目标是&lt;span class=&quot;math inline&quot;&gt;$\mathbb E^{\pi_\theta}[G_\tau ]$&lt;/span&gt; 这里的&lt;span class=&quot;math inline&quot;&gt;$\tau$&lt;/span&gt; 是整个&lt;strong&gt;轨迹&lt;/strong&gt;，不是到某一步的收益。&lt;/p&gt;
 &lt;p&gt;通过 log trick ， 我们可以改写&lt;span class=&quot;math inline&quot;&gt;$\mathbb E[G_\tau]$&lt;/span&gt; 为每一步动作 &lt;span class=&quot;math inline&quot;&gt;$\pi_\theta(a_t \mid s_t)$&lt;/span&gt;  的期望，而不是&lt;span class=&quot;math inline&quot;&gt;$P^{\pi_\theta}(\tau)$&lt;/span&gt; （整条轨迹的概率）的，后者需要整条轨迹不好算.&lt;br /&gt;
@@ -26,10 +26,6 @@
 &lt;div class=&quot;math inline&quot;&gt;$$\nabla_\theta \mathbb E^\theta[G_\tau] = \sum_\tau G_\tau P_\theta(\tau) = \sum_\tau G_\tau \sum_{\substack{1\leq i \leq T-1}}\nabla_\theta  \log P_\theta( A_{\tau ,i} | S_{\tau,i-1})$$&lt;/div&gt;&lt;br /&gt;
 这里下标&lt;span class=&quot;math inline&quot;&gt;$\tau,i$&lt;/span&gt;和&lt;span class=&quot;math inline&quot;&gt;$\tau, i-1$&lt;/span&gt;是指&lt;span class=&quot;math inline&quot;&gt;$A_{\tau, i}$&lt;/span&gt; 和&lt;span class=&quot;math inline&quot;&gt;$S_{\tau, i-1}$&lt;/span&gt; 发生在&lt;span class=&quot;math inline&quot;&gt;$\tau$&lt;/span&gt; 这个轨迹里的分别&lt;span class=&quot;math inline&quot;&gt;$i$&lt;/span&gt; 和&lt;span class=&quot;math inline&quot;&gt;$i-1$&lt;/span&gt;步.&lt;br /&gt;
 改写后可以采样。&lt;/p&gt;
-&lt;p&gt;之后就是用各种办法降低方差。to-go reward ， baseline PG 等。&lt;br /&gt;
-一个这里常用的论证方法是，所有对分布 &lt;span class=&quot;math inline&quot;&gt;$\theta(s_t, a)$&lt;/span&gt;求任何&lt;strong&gt;只是关于&lt;span class=&quot;math inline&quot;&gt;$s_t$&lt;/span&gt;&lt;/strong&gt; 的函数的期望&lt;div class=&quot;math inline&quot;&gt;$$\mathbb E^{\pi_\theta}[f(s_t)]$$&lt;/div&gt;都是常数，所以&lt;br /&gt;
-&lt;div class=&quot;math inline&quot;&gt;$$\nabla_\theta \mathbb E^{\pi_\theta}[f(s_t)]$$&lt;/div&gt;&lt;br /&gt;
-等于零！&lt;/p&gt;
 &lt;p&gt;参考:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href=&quot;https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html#id16&quot; class=&quot;external-link&quot;&gt;RL intro  (Openai Spinning up)&lt;/a&gt;&lt;/li&gt;

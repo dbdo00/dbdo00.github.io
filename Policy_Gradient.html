@@ -57,10 +57,6 @@
 <div class="math inline">$$\nabla_\theta \mathbb E^\theta[G_\tau] = \sum_\tau G_\tau P_\theta(\tau) = \sum_\tau G_\tau \sum_{\substack{1\leq i \leq T-1}}\nabla_\theta  \log P_\theta( A_{\tau ,i} | S_{\tau,i-1})$$</div><br />
 这里下标<span class="math inline">$\tau,i$</span>和<span class="math inline">$\tau, i-1$</span>是指<span class="math inline">$A_{\tau, i}$</span> 和<span class="math inline">$S_{\tau, i-1}$</span> 发生在<span class="math inline">$\tau$</span> 这个轨迹里的分别<span class="math inline">$i$</span> 和<span class="math inline">$i-1$</span>步.<br />
 改写后可以采样。</p>
-<p>之后就是用各种办法降低方差。to-go reward ， baseline PG 等。<br />
-一个这里常用的论证方法是，所有对分布 <span class="math inline">$\theta(s_t, a)$</span>求任何<strong>只是关于<span class="math inline">$s_t$</span></strong> 的函数的期望<div class="math inline">$$\mathbb E^{\pi_\theta}[f(s_t)]$$</div>都是常数，所以<br />
-<div class="math inline">$$\nabla_\theta \mathbb E^{\pi_\theta}[f(s_t)]$$</div><br />
-等于零！</p>
 <p>参考:</p>
 <ul>
 <li><a href="https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html#id16" class="external-link">RL intro  (Openai Spinning up)</a></li>
