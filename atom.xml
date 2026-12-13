@@ -3,7 +3,7 @@
   <title>dbdo notes</title>
   <id>https://dbdo00.github.io/</id>
   <link href="https://dbdo00.github.io/atom.xml" rel="self" />
-  <updated>2026-12-13T06:09:09.193234Z</updated>
+  <updated>2026-12-13T06:09:24.1062Z</updated>
   <generator uri="https://github.com/llimllib/obsidian_notes/" version="1.0">
     Obsidian Notes
   </generator>
@@ -13,7 +13,7 @@
     <link type="text/html" href="https://dbdo00.github.io/Policy_Gradient.html" />
     <title>Policy Gradient</title>
     <published>2026-12-11T16:43:23Z</published>
-    <updated>2026-12-13T06:08:49Z</updated>
+    <updated>2026-12-13T06:09:06Z</updated>
     <content type="html">&lt;p&gt;Policy gradient 中，我们直接参数化policy &lt;span class=&quot;math inline&quot;&gt;$\pi_\theta(a|s)$&lt;/span&gt;  , 然后优化它。&lt;/p&gt;
 &lt;p&gt;目标是&lt;span class=&quot;math inline&quot;&gt;$\mathbb E^{\pi_\theta}[G_\tau ]$&lt;/span&gt; 这里的&lt;span class=&quot;math inline&quot;&gt;$\tau$&lt;/span&gt; 是整个&lt;strong&gt;轨迹&lt;/strong&gt;，不是到某一步的收益。&lt;/p&gt;
 &lt;p&gt;通过 log trick ， 我们可以改写&lt;span class=&quot;math inline&quot;&gt;$\mathbb E[G_\tau]$&lt;/span&gt; 为每一步动作 &lt;span class=&quot;math inline&quot;&gt;$\pi_\theta(a_t \mid s_t)$&lt;/span&gt;  的期望，而不是&lt;span class=&quot;math inline&quot;&gt;$P^{\pi_\theta}(\tau)$&lt;/span&gt; （整条轨迹的概率）的，后者需要整条轨迹不好算.&lt;br /&gt;
@@ -39,8 +39,8 @@
 &lt;p&gt;所以&lt;br /&gt;
 &lt;div class=&quot;math inline&quot;&gt;$$\mathbb E[\nabla_\theta \log \pi_\theta(A, S) \mid \theta]=0$$&lt;/div&gt;&lt;br /&gt;
 所以可以从&lt;span class=&quot;math inline&quot;&gt;$\nabla_\theta \mathbb E[G_\tau]$&lt;/span&gt; 中减去任意的 &lt;span class=&quot;math inline&quot;&gt;$E[\nabla_\theta \log \pi_\theta(A, S) B(S)]$&lt;/span&gt; ，而不改变期望值 。&lt;/p&gt;
-&lt;p&gt;这里的&lt;span class=&quot;math inline&quot;&gt;$P(S=s)$&lt;/span&gt; &lt;strong&gt;不是求梯度的对象的一部分&lt;/strong&gt; 。（大概是构成概率的权重）。&lt;/p&gt;
-&lt;p&gt;&lt;div class=&quot;math inline&quot;&gt;$$\nabla_\theta \mathbb E[ \log \pi_\theta(A, S) \mid \theta]=0$$&lt;/div&gt;也等于0是因为policy gradient theorem.&lt;/p&gt;
+&lt;p&gt;这里的&lt;span class=&quot;math inline&quot;&gt;$P(S=s)$&lt;/span&gt; &lt;strong&gt;不是求梯度的对象的一部分&lt;/strong&gt; 。（大概是构成概率的权重）。&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\nabla_\theta \mathbb E[ \log \pi_\theta(A, S) \mid \theta]=0$$&lt;/div&gt;也等于0是因为policy gradient theorem.&lt;/p&gt;
 &lt;hr class=&quot;footnotes-sep&quot; /&gt;
 &lt;section class=&quot;footnotes&quot;&gt;
 &lt;ol class=&quot;footnotes-list&quot;&gt;
