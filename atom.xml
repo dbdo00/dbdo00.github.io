@@ -3,7 +3,7 @@
   <title>dbdo notes</title>
   <id>https://dbdo00.github.io/</id>
   <link href="https://dbdo00.github.io/atom.xml" rel="self" />
-  <updated>2026-12-13T03:44:41.794622Z</updated>
+  <updated>2026-12-13T03:55:17.709817Z</updated>
   <generator uri="https://github.com/llimllib/obsidian_notes/" version="1.0">
     Obsidian Notes
   </generator>
@@ -13,12 +13,12 @@
     <link type="text/html" href="https://dbdo00.github.io/Policy_Gradient.html" />
     <title>Policy Gradient</title>
     <published>2026-12-11T16:43:23Z</published>
-    <updated>2026-12-13T03:43:50Z</updated>
+    <updated>2026-12-13T03:54:57Z</updated>
     <content type="html">&lt;p&gt;Policy gradient 中，我们直接参数化policy &lt;span class=&quot;math inline&quot;&gt;$\pi_\theta(a|s)$&lt;/span&gt;  , 然后优化它。&lt;/p&gt;
 &lt;p&gt;目标是&lt;span class=&quot;math inline&quot;&gt;$\mathbb E^{\pi_\theta}[G_\tau ]$&lt;/span&gt; 这里的&lt;span class=&quot;math inline&quot;&gt;$\tau$&lt;/span&gt; 是整个&lt;strong&gt;轨迹&lt;/strong&gt;，不是到某一步的收益。&lt;/p&gt;
 &lt;p&gt;通过 log trick ， 我们可以改写&lt;span class=&quot;math inline&quot;&gt;$\mathbb E[G_\tau]$&lt;/span&gt; 为每一步动作 &lt;span class=&quot;math inline&quot;&gt;$\pi_\theta(a_t \mid s_t)$&lt;/span&gt;  的期望，而不是&lt;span class=&quot;math inline&quot;&gt;$P^{\pi_\theta}(\tau)$&lt;/span&gt; （整条轨迹的概率）的，后者需要整条轨迹不好算.&lt;br /&gt;
 &lt;span class=&quot;math inline&quot;&gt;$P(\tau)$&lt;/span&gt; 是一个关于整条轨迹的概率 ，这个轨迹可以分成很多步 &lt;span class=&quot;math inline&quot;&gt;$S_0,\ A_1, S_2, A_{T-1 } \ldots S_T$&lt;/span&gt;.&lt;br /&gt;
-&lt;div class=&quot;math inline&quot;&gt;$$P(\tau) = P(S_0) P_\theta(A_1 \mid S_0)  P_\theta(A_2 \mid S_1) \ldots P(S_T)$$&lt;/div&gt;&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$P(\tau) = P(S_0) P_\theta(A_1 \mid S_0) p_{S_1,A_1, S_0} P_\theta(A_2 \mid S_1) p_{S_2,A_2, S_1} \ldots P(S_T)$$&lt;/div&gt;&lt;br /&gt;
 &lt;em&gt;（上面和下面公式需要乘上每一步转移概率）&lt;/em&gt;&lt;br /&gt;
 每一步出现的 &lt;span class=&quot;math inline&quot;&gt;$A_t$&lt;/span&gt; 概率受到参数&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 的影响， 初始状态和最终状态和转移概率和policy无关，所以和&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 无关。所以&lt;br /&gt;
 &lt;div class=&quot;math inline&quot;&gt;$$\nabla_\theta \log P_\theta(\tau) = \nabla_\theta \log (P(S_0) ) \log (P_\theta(A_1 \mid S_0)) + \log(  P_\theta(A_2 \mid S_1)) \ldots \log( P(S_T)) = \sum^{T-1}_{i=1}\nabla_\theta  \log P_\theta( A_i | S_{i-1})$$&lt;/div&gt;&lt;/p&gt;

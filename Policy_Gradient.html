@@ -49,7 +49,7 @@
 <p>目标是<span class="math inline">$\mathbb E^{\pi_\theta}[G_\tau ]$</span> 这里的<span class="math inline">$\tau$</span> 是整个<strong>轨迹</strong>，不是到某一步的收益。</p>
 <p>通过 log trick ， 我们可以改写<span class="math inline">$\mathbb E[G_\tau]$</span> 为每一步动作 <span class="math inline">$\pi_\theta(a_t \mid s_t)$</span>  的期望，而不是<span class="math inline">$P^{\pi_\theta}(\tau)$</span> （整条轨迹的概率）的，后者需要整条轨迹不好算.<br />
 <span class="math inline">$P(\tau)$</span> 是一个关于整条轨迹的概率 ，这个轨迹可以分成很多步 <span class="math inline">$S_0,\ A_1, S_2, A_{T-1 } \ldots S_T$</span>.<br />
-<div class="math inline">$$P(\tau) = P(S_0) P_\theta(A_1 \mid S_0)  P_\theta(A_2 \mid S_1) \ldots P(S_T)$$</div><br />
+<div class="math inline">$$P(\tau) = P(S_0) P_\theta(A_1 \mid S_0) p_{S_1,A_1, S_0} P_\theta(A_2 \mid S_1) p_{S_2,A_2, S_1} \ldots P(S_T)$$</div><br />
 <em>（上面和下面公式需要乘上每一步转移概率）</em><br />
 每一步出现的 <span class="math inline">$A_t$</span> 概率受到参数<span class="math inline">$\theta$</span> 的影响， 初始状态和最终状态和转移概率和policy无关，所以和<span class="math inline">$\theta$</span> 无关。所以<br />
 <div class="math inline">$$\nabla_\theta \log P_\theta(\tau) = \nabla_\theta \log (P(S_0) ) \log (P_\theta(A_1 \mid S_0)) + \log(  P_\theta(A_2 \mid S_1)) \ldots \log( P(S_T)) = \sum^{T-1}_{i=1}\nabla_\theta  \log P_\theta( A_i | S_{i-1})$$</div></p>
