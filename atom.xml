@@ -3,7 +3,7 @@
   <title>dbdo notes</title>
   <id>https://dbdo00.github.io/</id>
   <link href="https://dbdo00.github.io/atom.xml" rel="self" />
-  <updated>2026-12-13T04:20:46.207356Z</updated>
+  <updated>2026-12-13T04:21:44.028201Z</updated>
   <generator uri="https://github.com/llimllib/obsidian_notes/" version="1.0">
     Obsidian Notes
   </generator>
@@ -13,7 +13,7 @@
     <link type="text/html" href="https://dbdo00.github.io/Policy_Gradient.html" />
     <title>Policy Gradient</title>
     <published>2026-12-11T16:43:23Z</published>
-    <updated>2026-12-13T04:20:23Z</updated>
+    <updated>2026-12-13T04:21:27Z</updated>
     <content type="html">&lt;p&gt;Policy gradient 中，我们直接参数化policy &lt;span class=&quot;math inline&quot;&gt;$\pi_\theta(a|s)$&lt;/span&gt;  , 然后优化它。&lt;/p&gt;
 &lt;p&gt;目标是&lt;span class=&quot;math inline&quot;&gt;$\mathbb E^{\pi_\theta}[G_\tau ]$&lt;/span&gt; 这里的&lt;span class=&quot;math inline&quot;&gt;$\tau$&lt;/span&gt; 是整个&lt;strong&gt;轨迹&lt;/strong&gt;，不是到某一步的收益。&lt;/p&gt;
 &lt;p&gt;通过 log trick ， 我们可以改写&lt;span class=&quot;math inline&quot;&gt;$\mathbb E[G_\tau]$&lt;/span&gt; 为每一步动作 &lt;span class=&quot;math inline&quot;&gt;$\pi_\theta(a_t \mid s_t)$&lt;/span&gt;  的期望，而不是&lt;span class=&quot;math inline&quot;&gt;$P^{\pi_\theta}(\tau)$&lt;/span&gt; （整条轨迹的概率）的，后者需要整条轨迹不好算.&lt;br /&gt;
@@ -52,9 +52,7 @@ $$\nabla_\theta \mathbb E[ \log \pi_\theta(A, S) \mid \theta]=0$$也等于0是�
 
 是因为policy是因为po li c y是因为po li c是因为po li是因为po l是因为po是因为p是因为是yn wz是yn w是yn是y是uiu也等于ye dg yuye dg yye dgye dyey
 
-[^1]: 这个期望是对什么取的，$A$ 和 $S$ 有什么关系:可以理解为假设S的密度函数是$d^\theta(s)$ ，那么$A \mid S$ 的条件密度为$\pi^\theta(a\mid s)$ . 所以期望是对$p(S=s, A=s) = \pi^\theta(a\mid s) d^\theta(s)$ 这个分布来取的。实际上一个轨迹下一个动作是取决于上一个状态的，所以好像以上一个状态的条件期望就足够了。
-	
-	 对这个分布$\nabla_\theta\mathbb E[R(A,S) | S] =\sum_{a,s,s^\prime} R(s&#x27;) \nabla_\theta \pi^\theta(a\mid S) = \sum_{a,s,s^\prime} R(s&#x27;)  \log(\pi^\theta(a\mid S))\pi^\theta(a\mid S)=\mathbb E[R(A,S)\nabla_\theta \pi^\theta(a\mid S) | S]$   。当$R(A,S)=1$, $$\mathbb E[\nabla_\theta \pi^\theta(a\mid S)|S]=\nabla_\theta \mathbb E[1 \mid S] =0$$
+[^1]: 这个期望是对什么取的，$A$ 和 $S$ 有什么关系:可以理解为假设S的密度函数是$d^\theta(s)$ ，那么$A \mid S$ 的条件密度为$\pi^\theta(a\mid s)$ . 所以期望是对$p(S=s, A=s) = \pi^\theta(a\mid s) d^\theta(s)$ 这个分布来取的。实际上一个轨迹下一个动作是取决于上一个状态的，所以好像以上一个状态的条件期望就足够了。因此看起来可以如下推到得到baseline需要的结果：对这个分布，$\nabla_\theta\mathbb E[R(A,S) | S] =\sum_{a,s,s^\prime} R(s&#x27;) \nabla_\theta \pi^\theta(a\mid S) = \sum_{a,s,s^\prime} R(s&#x27;)  \log(\pi^\theta(a\mid S))\pi^\theta(a\mid S)=\mathbb E[R(A,S)\nabla_\theta \pi^\theta(a\mid S) | S]$   。当$R(A,S)=1$, $$\mathbb E[\nabla_\theta \pi^\theta(a\mid S)|S]=\nabla_\theta \mathbb E[1 \mid S] =0$$
 &lt;/div&gt;
 </content>
   </entry>
