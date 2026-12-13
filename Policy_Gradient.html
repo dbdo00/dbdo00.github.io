@@ -81,7 +81,7 @@ $$\mathbb E_{A \sim \pi(A\mid S)}[\nabla_\theta \log \pi_\theta(A, S) \mid \thet
 <div class="math block">
 $$\nabla_\theta \mathbb E[ \log \pi_\theta(A, S) \mid \theta]=0$$也等于0是因为policy gradient theorem.
 
-是因为policy是因为po li c y是因为po li c是因为po li是因为po l是因为po是因为p是因为是yn wz是yn w是yn是y是uiu也等于ye dg yuye dg yye dgye dyey
+
 
 [^1]: 这个期望是对什么取的，$A$ 和 $S$ 有什么关系:可以理解为假设S的密度函数是$d^\theta(s)$ ，那么$A \mid S$ 的条件密度为$\pi^\theta(a\mid s)$ . 所以期望是对$p(S=s, A=s) = \pi^\theta(a\mid s) d^\theta(s)$ 这个分布来取的。实际上一个轨迹下一个动作是取决于上一个状态的，所以好像以上一个状态的条件期望就足够了。因此看起来可以如下推到得到baseline需要的结果：对这个分布，$\nabla_\theta\mathbb E[R(A,S) | S] =\sum_{a,s,s^\prime} R(s') \nabla_\theta \pi^\theta(a\mid S) = \sum_{a,s,s^\prime} R(s')  \log(\pi^\theta(a\mid S))\pi^\theta(a\mid S)=\mathbb E[R(A,S)\nabla_\theta \pi^\theta(a\mid S) | S]$   。当$R(A,S)=1$, $$\mathbb E[\nabla_\theta \pi^\theta(a\mid S)|S]=\nabla_\theta \mathbb E[1 \mid S] =0$$
 </div>
