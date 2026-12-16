@@ -3,11 +3,108 @@
   <title>dbdo notes</title>
   <id>https://dbdo00.github.io/</id>
   <link href="https://dbdo00.github.io/atom.xml" rel="self" />
-  <updated>2026-12-13T15:37:39.190003Z</updated>
+  <updated>2026-12-16T05:31:50.169011Z</updated>
   <generator uri="https://github.com/llimllib/obsidian_notes/" version="1.0">
     Obsidian Notes
   </generator>
   <author><name>dbdo</name></author>
+  <entry>
+    <id>https://dbdo00.github.io/Value_iteration.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/Value_iteration.html" />
+    <title>Value iteration</title>
+    <published>2026-12-16T05:24:29Z</published>
+    <updated>2026-12-16T05:25:25Z</updated>
+    <content type="html">&lt;p&gt;&lt;strong&gt;Policy operator:&lt;/strong&gt; the action is fixed in advance by &lt;span class=&quot;math inline&quot;&gt;$\hat\pi$&lt;/span&gt;.&lt;/p&gt;
+&lt;div class=&quot;math block&quot;&gt;
+$$(T_{\hat\pi}v)(s) = r_{s\hat\pi(s)} + \gamma\sum_{s&#x27;\in S} p_{s\hat\pi(s)s&#x27;}\,v(s&#x27;)$$
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Optimality operator:&lt;/strong&gt; the best action is chosen for whatever &lt;span class=&quot;math inline&quot;&gt;$v$&lt;/span&gt; you plug in.&lt;/p&gt;
+&lt;div class=&quot;math block&quot;&gt;
+$$(Tv)(s) = \max_{a\in A}\Big(r_{sa} + \gamma\sum_{s&#x27;\in S} p_{sas&#x27;}\,v(s&#x27;)\Big)$$
+&lt;/div&gt;
+&lt;p&gt;后者是non-linear 的。 如果牵着是对&lt;span class=&quot;math inline&quot;&gt;$v$&lt;/span&gt; 的一步贪婪，那么 &lt;span class=&quot;math inline&quot;&gt;$T_{\hat \pi}s(s) =Tv(s)$&lt;/span&gt;.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/Temporal_difference_learning.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/Temporal_difference_learning.html" />
+    <title>Temporal difference learning</title>
+    <published>2026-12-16T05:23:40Z</published>
+    <updated>2026-12-16T05:23:40Z</updated>
+    <content type="html">&lt;h3 id=&quot;td0&quot;&gt;TD(0)&lt;/h3&gt;
+&lt;p&gt;MC 会用一个样本来更新&lt;span class=&quot;math inline&quot;&gt;$V(S_t)$&lt;/span&gt; .&lt;br /&gt;
+&lt;span class=&quot;math inline&quot;&gt;$V(S_t) \gets V(S_t)  + \alpha(G_t - V(S_t))$&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;假设当前是第&lt;span class=&quot;math inline&quot;&gt;$t$&lt;/span&gt; 步。 &lt;span class=&quot;math inline&quot;&gt;$V_\pi(s)$&lt;/span&gt; 等于当前状态是&lt;span class=&quot;math inline&quot;&gt;$s$&lt;/span&gt; 时之后的期望奖励&lt;span class=&quot;math inline&quot;&gt;$R_{t+1} +  \gamma R_{t+2} + \gamma 2R_{t+3} +\ldots$&lt;/span&gt;&lt;br /&gt;
+这个期望等于&lt;span class=&quot;math inline&quot;&gt;$R_{t+1}$&lt;/span&gt; 加上&lt;strong&gt;第&lt;span class=&quot;math inline&quot;&gt;$t+1$&lt;/span&gt;及以后折扣奖励的总和&lt;span class=&quot;math inline&quot;&gt;$G_{t+1}$&lt;/span&gt;&lt;/strong&gt; 的期望。&lt;br /&gt;
+如果第&lt;span class=&quot;math inline&quot;&gt;$t+1$&lt;/span&gt; 的状态是&lt;span class=&quot;math inline&quot;&gt;$s_{t+1}$&lt;/span&gt;. 那么&lt;span class=&quot;math inline&quot;&gt;$\mathbb E [G_{t+1}\mid S=s_{t+1}] =v(s_{s+1})$&lt;/span&gt; .&lt;br /&gt;
+所以&lt;div class=&quot;math inline&quot;&gt;$$\begin{align} &amp; \mathbb E[R_{t+1} +  \gamma R_{t+2} + \gamma^2 R_{t+3} +\ldots \mid S=s_{t}] \\ = &amp;\ \mathbb E[R_{t+1} + \gamma G_{t+1} \mid S=s_{t}] \\
+= &amp;\ \mathbb E[{\color{blue} R_{t+1} + \gamma G_{t+1}} \mid S=s_{t} ]
+\end{align}$$&lt;/div&gt;&lt;br /&gt;
+TD(0) 更新方式：&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$V(S_t)\gets V(S_t) + \alpha ({\color{blue} R_{t+1} + \gamma G_{t+1}} -V(S_t))$$&lt;/div&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/Model-Free_control.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/Model-Free_control.html" />
+    <title>Model-Free control</title>
+    <published>2026-12-16T05:23:40Z</published>
+    <updated>2026-12-16T05:23:40Z</updated>
+    <content type="html">&lt;p&gt;Off-policy 含义：学习policy &lt;span class=&quot;math inline&quot;&gt;$\pi$&lt;/span&gt;, 但是采集数据使用的是另一个policy &lt;span class=&quot;math inline&quot;&gt;$b$&lt;/span&gt;.&lt;/p&gt;
+&lt;p&gt;Importance sampling: 改变来自&lt;span class=&quot;math inline&quot;&gt;$b$&lt;/span&gt; 的数据的权重，从而更符合&lt;span class=&quot;math inline&quot;&gt;$\pi$&lt;/span&gt;.&lt;br /&gt;
+给每个episode （从开始到结尾运行一次policy） 的policy乘一个权重。&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\rho_{t:T-1} = \prod_{k=t}^{T-1} \frac{\pi(A_k \mid S_k)}{b(A_k \mid S_k)}$$&lt;/div&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;例子&lt;/strong&gt; 假设&lt;span class=&quot;math inline&quot;&gt;$b$&lt;/span&gt; 是50% 向左和50% 向右。而实际上一个episode中三次都是向右。那么这个episode 的权重是&lt;br /&gt;
+&lt;span class=&quot;math inline&quot;&gt;$\rho_t:T-1 = \rho = \frac{1}{0.5}\cdot\frac{1}{0.5}\cdot\frac{1}{0.5} = 8$&lt;/span&gt;&lt;br /&gt;
+如果&lt;span class=&quot;math inline&quot;&gt;$b$&lt;/span&gt; 三次都选左，但是&lt;span class=&quot;math inline&quot;&gt;$\pi(\rm Left)=0$&lt;/span&gt; ，那么&lt;span class=&quot;math inline&quot;&gt;$\rho=0$&lt;/span&gt;. 这个episode 被丢掉。&lt;br /&gt;
+坏处: 导致大 variance&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://dbdo00.github.io/Gradient_Policy.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/Gradient_Policy.html" />
+    <title>Gradient Policy</title>
+    <published>2026-12-16T05:23:40Z</published>
+    <updated>2026-12-16T05:23:40Z</updated>
+    <content type="html">&lt;p&gt;gradient Policy 中，我们直接参数化policy &lt;span class=&quot;math inline&quot;&gt;$\pi_\theta(a|s)$&lt;/span&gt;  , 然后优化它。&lt;/p&gt;
+&lt;p&gt;目标是&lt;span class=&quot;math inline&quot;&gt;$\mathbb E^{\pi_\theta}[G_\tau ]$&lt;/span&gt; 这里的&lt;span class=&quot;math inline&quot;&gt;$\tau$&lt;/span&gt; 是整个&lt;strong&gt;轨迹&lt;/strong&gt;，不是到某一步的收益。&lt;/p&gt;
+&lt;p&gt;通过 log trick ， 我们可以改写&lt;span class=&quot;math inline&quot;&gt;$\mathbb E[G_\tau]$&lt;/span&gt; 为每一步动作 &lt;span class=&quot;math inline&quot;&gt;$\pi_\theta(a_t \mid s_t)$&lt;/span&gt;  的期望，而不是&lt;span class=&quot;math inline&quot;&gt;$P^{\pi_\theta}(\tau)$&lt;/span&gt; （整条轨迹的概率）的，后者需要整条轨迹不好算.&lt;br /&gt;
+&lt;span class=&quot;math inline&quot;&gt;$P(\tau)$&lt;/span&gt; 是一个关于整条轨迹的概率 ，这个轨迹可以分成很多步 &lt;span class=&quot;math inline&quot;&gt;$S_0,\ A_1, S_2, A_{T-1 } \ldots S_T$&lt;/span&gt;.&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$P(\tau) = P(S_0) P_\theta(A_1 \mid S_0) p_{S_1,A_1, S_0} P_\theta(A_2 \mid S_1) p_{S_2,A_2, S_1} \ldots P(S_T)$$&lt;/div&gt;&lt;br /&gt;
+&lt;em&gt;（上面和下面公式需要乘上每一步转移概率）&lt;/em&gt;&lt;br /&gt;
+每一步出现的 &lt;span class=&quot;math inline&quot;&gt;$A_t$&lt;/span&gt; 概率受到参数&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 的影响， 初始状态和最终状态和转移概率和policy无关，所以和&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 无关。所以&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\nabla_\theta \log P_\theta(\tau) = \nabla_\theta \log (P(S_0) ) \log (P_\theta(A_1 \mid S_0)) + \log(  P_\theta(A_2 \mid S_1)) \ldots \log( P(S_T)) = \sum^{T-1}_{i=1}\nabla_\theta  \log P_\theta( A_i | S_{i-1})$$&lt;/div&gt;&lt;/p&gt;
+&lt;p&gt;所以&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\nabla_\theta \mathbb E^\theta[G_\tau] = \sum_\tau G_\tau P_\theta(\tau) = \sum_\tau G_\tau \sum_{\substack{1\leq i \leq T-1}}\nabla_\theta  \log P_\theta( A_{\tau ,i} | S_{\tau,i-1})$$&lt;/div&gt;&lt;br /&gt;
+这里下标&lt;span class=&quot;math inline&quot;&gt;$\tau,i$&lt;/span&gt;和&lt;span class=&quot;math inline&quot;&gt;$\tau, i-1$&lt;/span&gt;是指&lt;span class=&quot;math inline&quot;&gt;$A_{\tau, i}$&lt;/span&gt; 和&lt;span class=&quot;math inline&quot;&gt;$S_{\tau, i-1}$&lt;/span&gt; 发生在&lt;span class=&quot;math inline&quot;&gt;$\tau$&lt;/span&gt; 这个轨迹里的分别&lt;span class=&quot;math inline&quot;&gt;$i$&lt;/span&gt; 和&lt;span class=&quot;math inline&quot;&gt;$i-1$&lt;/span&gt;步.&lt;br /&gt;
+改写后可以采样。&lt;/p&gt;
+&lt;p&gt;参考:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html#id16&quot; class=&quot;external-link&quot;&gt;RL intro  (Openai Spinning up)&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;pg-with-baseline&quot;&gt;PG with Baseline&lt;/h3&gt;
+&lt;p&gt;在某一个状态选择一个动作的概率的对数梯度期望值为0.&lt;br /&gt;
+这里有两个随机变量：状态&lt;span class=&quot;math inline&quot;&gt;$S$&lt;/span&gt; 和动作&lt;span class=&quot;math inline&quot;&gt;$A$&lt;/span&gt; 。&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\mathbb E_{A \sim \pi(A\mid S)}[\nabla_\theta \log \pi_\theta(A, S) \mid \theta]=\sum_s\mathbb E[\nabla_\theta \log \pi_\theta(A \mid S) \mid \theta, S=s]P(S=s)$$&lt;/div&gt;&lt;br /&gt;
+&lt;sup class=&quot;footnote-ref&quot;&gt;&lt;a href=&quot;#fn1&quot; id=&quot;fnref1&quot;&gt;[1]&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;&lt;span class=&quot;math inline&quot;&gt;$E[\nabla_\theta \log \pi_\theta(A \mid S) \mid \theta, S=s] =\sum_a \nabla_\theta \log \pi_\theta(A=a|s) \pi_\theta(A\mid s) =\sum \nabla_\theta  \pi_\theta(A\mid s)=\nabla_\theta\sum\pi_\theta(A\mid s)=\nabla_\theta 1=0$&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;所以&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\mathbb E[\nabla_\theta \log \pi_\theta(A, S) \mid \theta]=0$$&lt;/div&gt;&lt;br /&gt;
+所以可以从&lt;span class=&quot;math inline&quot;&gt;$\nabla_\theta \mathbb E[\nabla_\theta log \pi_\theta(A,S)]$&lt;/span&gt; 中减去任意的 &lt;span class=&quot;math inline&quot;&gt;$E[\nabla_\theta \log \pi_\theta(A, S) B(S)]$&lt;/span&gt; ，而不改变期望值 。&lt;/p&gt;
+&lt;p&gt;这里的&lt;span class=&quot;math inline&quot;&gt;$P(S=s)$&lt;/span&gt; &lt;strong&gt;不是求梯度的对象的一部分&lt;/strong&gt; 。（大概是构成概率的权重）。&lt;br /&gt;
+&lt;div class=&quot;math inline&quot;&gt;$$\nabla_\theta \mathbb E[ \log \pi_\theta(A, S) \mid \theta]=0$$&lt;/div&gt;也等于0是因为policy gradient theorem.&lt;/p&gt;
+&lt;h3 id=&quot;softmax-policy&quot;&gt;softmax policy&lt;/h3&gt;
+&lt;p&gt;&lt;div class=&quot;math inline&quot;&gt;$$\pi_i(a,s)= \frac{e^{z_k}}{\sum^n_j e^{z_j}}$$&lt;/div&gt; &lt;span class=&quot;math inline&quot;&gt;$\frac{\partial f}{\partial x}$&lt;/span&gt;&lt;/p&gt;
+&lt;hr class=&quot;footnotes-sep&quot; /&gt;
+&lt;section class=&quot;footnotes&quot;&gt;
+&lt;ol class=&quot;footnotes-list&quot;&gt;
+&lt;li id=&quot;fn1&quot; class=&quot;footnote-item&quot;&gt;&lt;p&gt;这个期望是对什么取的，&lt;span class=&quot;math inline&quot;&gt;$A$&lt;/span&gt; 和 &lt;span class=&quot;math inline&quot;&gt;$S$&lt;/span&gt; 有什么关系:可以理解为假设S的密度函数是&lt;span class=&quot;math inline&quot;&gt;$d^\theta(s)$&lt;/span&gt; ，那么&lt;span class=&quot;math inline&quot;&gt;$A \mid S$&lt;/span&gt; 的条件密度为&lt;span class=&quot;math inline&quot;&gt;$\pi^\theta(a\mid s)$&lt;/span&gt; . 所以期望是对&lt;span class=&quot;math inline&quot;&gt;$p(S=s, A=s) = \pi^\theta(a\mid s) d^\theta(s)$&lt;/span&gt; 这个分布来取的。实际上一个轨迹下一个动作是取决于上一个状态的，所以好像以上一个状态的条件期望就足够了。因此看起来可以如下推到得到baseline需要的结果：对这个分布，&lt;span class=&quot;math inline&quot;&gt;$\nabla_\theta\mathbb E[R(A,S) | S] =\sum_{a,s,s^\prime} R(s&#x27;) \nabla_\theta \pi^\theta(a\mid S) = \sum_{a,s,s^\prime} R(s&#x27;)  \log(\pi^\theta(a\mid S))\pi^\theta(a\mid S)=\mathbb E[R(A,S)\nabla_\theta \pi^\theta(a\mid S) | S]$&lt;/span&gt;   。当&lt;span class=&quot;math inline&quot;&gt;$R(A,S)=1$&lt;/span&gt;, &lt;div class=&quot;math inline&quot;&gt;$$\mathbb E[\nabla_\theta \pi^\theta(a\mid S)|S]=\nabla_\theta \mathbb E[1 \mid S] =0$$&lt;/div&gt;&lt;br /&gt;
+这里&lt;span class=&quot;math inline&quot;&gt;$S=s$&lt;/span&gt; 的概率不假设和&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 无关。但即使有关，也不影响它&lt;strong&gt;不是&lt;/strong&gt;要求梯度的对象的一部分。 &lt;a href=&quot;#fnref1&quot; class=&quot;footnote-backref&quot;&gt;↩︎&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/section&gt;
+</content>
+  </entry>
   <entry>
     <id>https://dbdo00.github.io/Notes/Nonlinear_Dimensionality_Reduction.html</id>
     <link type="text/html" href="https://dbdo00.github.io/Notes/Nonlinear_Dimensionality_Reduction.html" />
@@ -62,49 +159,6 @@ $$\boxed{d(x_i,x_j)=\sqrt{\Delta_{ij}}}$$
 用图上的最短距离估计测地距离。&lt;br /&gt;
 用图的similarity matrix 通过 BDS 得到低维的点。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Local reconstruction&lt;/strong&gt; After projection, you want to preserve the linear combination. Negative weights means target is outside the convex hull of given vectors forming the linear combination (i.e. &lt;em&gt;neighbors&lt;/em&gt;).&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
-    <id>https://dbdo00.github.io/Policy_Gradient.html</id>
-    <link type="text/html" href="https://dbdo00.github.io/Policy_Gradient.html" />
-    <title>Policy Gradient</title>
-    <published>2026-12-11T16:43:23Z</published>
-    <updated>2026-12-13T06:09:06Z</updated>
-    <content type="html">&lt;p&gt;Policy gradient 中，我们直接参数化policy &lt;span class=&quot;math inline&quot;&gt;$\pi_\theta(a|s)$&lt;/span&gt;  , 然后优化它。&lt;/p&gt;
-&lt;p&gt;目标是&lt;span class=&quot;math inline&quot;&gt;$\mathbb E^{\pi_\theta}[G_\tau ]$&lt;/span&gt; 这里的&lt;span class=&quot;math inline&quot;&gt;$\tau$&lt;/span&gt; 是整个&lt;strong&gt;轨迹&lt;/strong&gt;，不是到某一步的收益。&lt;/p&gt;
-&lt;p&gt;通过 log trick ， 我们可以改写&lt;span class=&quot;math inline&quot;&gt;$\mathbb E[G_\tau]$&lt;/span&gt; 为每一步动作 &lt;span class=&quot;math inline&quot;&gt;$\pi_\theta(a_t \mid s_t)$&lt;/span&gt;  的期望，而不是&lt;span class=&quot;math inline&quot;&gt;$P^{\pi_\theta}(\tau)$&lt;/span&gt; （整条轨迹的概率）的，后者需要整条轨迹不好算.&lt;br /&gt;
-&lt;span class=&quot;math inline&quot;&gt;$P(\tau)$&lt;/span&gt; 是一个关于整条轨迹的概率 ，这个轨迹可以分成很多步 &lt;span class=&quot;math inline&quot;&gt;$S_0,\ A_1, S_2, A_{T-1 } \ldots S_T$&lt;/span&gt;.&lt;br /&gt;
-&lt;div class=&quot;math inline&quot;&gt;$$P(\tau) = P(S_0) P_\theta(A_1 \mid S_0) p_{S_1,A_1, S_0} P_\theta(A_2 \mid S_1) p_{S_2,A_2, S_1} \ldots P(S_T)$$&lt;/div&gt;&lt;br /&gt;
-&lt;em&gt;（上面和下面公式需要乘上每一步转移概率）&lt;/em&gt;&lt;br /&gt;
-每一步出现的 &lt;span class=&quot;math inline&quot;&gt;$A_t$&lt;/span&gt; 概率受到参数&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 的影响， 初始状态和最终状态和转移概率和policy无关，所以和&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 无关。所以&lt;br /&gt;
-&lt;div class=&quot;math inline&quot;&gt;$$\nabla_\theta \log P_\theta(\tau) = \nabla_\theta \log (P(S_0) ) \log (P_\theta(A_1 \mid S_0)) + \log(  P_\theta(A_2 \mid S_1)) \ldots \log( P(S_T)) = \sum^{T-1}_{i=1}\nabla_\theta  \log P_\theta( A_i | S_{i-1})$$&lt;/div&gt;&lt;/p&gt;
-&lt;p&gt;所以&lt;br /&gt;
-&lt;div class=&quot;math inline&quot;&gt;$$\nabla_\theta \mathbb E^\theta[G_\tau] = \sum_\tau G_\tau P_\theta(\tau) = \sum_\tau G_\tau \sum_{\substack{1\leq i \leq T-1}}\nabla_\theta  \log P_\theta( A_{\tau ,i} | S_{\tau,i-1})$$&lt;/div&gt;&lt;br /&gt;
-这里下标&lt;span class=&quot;math inline&quot;&gt;$\tau,i$&lt;/span&gt;和&lt;span class=&quot;math inline&quot;&gt;$\tau, i-1$&lt;/span&gt;是指&lt;span class=&quot;math inline&quot;&gt;$A_{\tau, i}$&lt;/span&gt; 和&lt;span class=&quot;math inline&quot;&gt;$S_{\tau, i-1}$&lt;/span&gt; 发生在&lt;span class=&quot;math inline&quot;&gt;$\tau$&lt;/span&gt; 这个轨迹里的分别&lt;span class=&quot;math inline&quot;&gt;$i$&lt;/span&gt; 和&lt;span class=&quot;math inline&quot;&gt;$i-1$&lt;/span&gt;步.&lt;br /&gt;
-改写后可以采样。&lt;/p&gt;
-&lt;p&gt;参考:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&quot;https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html#id16&quot; class=&quot;external-link&quot;&gt;RL intro  (Openai Spinning up)&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&quot;pg-with-baseline&quot;&gt;PG with Baseline&lt;/h3&gt;
-&lt;p&gt;在某一个状态选择一个动作的概率的对数梯度期望值为0.&lt;br /&gt;
-这里有两个随机变量：状态&lt;span class=&quot;math inline&quot;&gt;$S$&lt;/span&gt; 和动作&lt;span class=&quot;math inline&quot;&gt;$A$&lt;/span&gt; 。&lt;br /&gt;
-&lt;div class=&quot;math inline&quot;&gt;$$\mathbb E_{A \sim \pi(A\mid S)}[\nabla_\theta \log \pi_\theta(A, S) \mid \theta]=\sum_s\mathbb E[\nabla_\theta \log \pi_\theta(A \mid S) \mid \theta, S=s]P(S=s)$$&lt;/div&gt;&lt;br /&gt;
-&lt;sup class=&quot;footnote-ref&quot;&gt;&lt;a href=&quot;#fn1&quot; id=&quot;fnref1&quot;&gt;[1]&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
-&lt;p&gt;&lt;span class=&quot;math inline&quot;&gt;$E[\nabla_\theta \log \pi_\theta(A \mid S) \mid \theta, S=s] =\sum_a \nabla_\theta \log \pi_\theta(A=a|s) \pi_\theta(A\mid s) =\sum \nabla_\theta  \pi_\theta(A\mid s)=\nabla_\theta\sum\pi_\theta(A\mid s)=\nabla_\theta 1=0$&lt;/span&gt;&lt;/p&gt;
-&lt;p&gt;所以&lt;br /&gt;
-&lt;div class=&quot;math inline&quot;&gt;$$\mathbb E[\nabla_\theta \log \pi_\theta(A, S) \mid \theta]=0$$&lt;/div&gt;&lt;br /&gt;
-所以可以从&lt;span class=&quot;math inline&quot;&gt;$\nabla_\theta \mathbb E[G_\tau]$&lt;/span&gt; 中减去任意的 &lt;span class=&quot;math inline&quot;&gt;$E[\nabla_\theta \log \pi_\theta(A, S) B(S)]$&lt;/span&gt; ，而不改变期望值 。&lt;/p&gt;
-&lt;p&gt;这里的&lt;span class=&quot;math inline&quot;&gt;$P(S=s)$&lt;/span&gt; &lt;strong&gt;不是求梯度的对象的一部分&lt;/strong&gt; 。（大概是构成概率的权重）。&lt;br /&gt;
-&lt;div class=&quot;math inline&quot;&gt;$$\nabla_\theta \mathbb E[ \log \pi_\theta(A, S) \mid \theta]=0$$&lt;/div&gt;也等于0是因为policy gradient theorem.&lt;/p&gt;
-&lt;hr class=&quot;footnotes-sep&quot; /&gt;
-&lt;section class=&quot;footnotes&quot;&gt;
-&lt;ol class=&quot;footnotes-list&quot;&gt;
-&lt;li id=&quot;fn1&quot; class=&quot;footnote-item&quot;&gt;&lt;p&gt;这个期望是对什么取的，&lt;span class=&quot;math inline&quot;&gt;$A$&lt;/span&gt; 和 &lt;span class=&quot;math inline&quot;&gt;$S$&lt;/span&gt; 有什么关系:可以理解为假设S的密度函数是&lt;span class=&quot;math inline&quot;&gt;$d^\theta(s)$&lt;/span&gt; ，那么&lt;span class=&quot;math inline&quot;&gt;$A \mid S$&lt;/span&gt; 的条件密度为&lt;span class=&quot;math inline&quot;&gt;$\pi^\theta(a\mid s)$&lt;/span&gt; . 所以期望是对&lt;span class=&quot;math inline&quot;&gt;$p(S=s, A=s) = \pi^\theta(a\mid s) d^\theta(s)$&lt;/span&gt; 这个分布来取的。实际上一个轨迹下一个动作是取决于上一个状态的，所以好像以上一个状态的条件期望就足够了。因此看起来可以如下推到得到baseline需要的结果：对这个分布，&lt;span class=&quot;math inline&quot;&gt;$\nabla_\theta\mathbb E[R(A,S) | S] =\sum_{a,s,s^\prime} R(s&#x27;) \nabla_\theta \pi^\theta(a\mid S) = \sum_{a,s,s^\prime} R(s&#x27;)  \log(\pi^\theta(a\mid S))\pi^\theta(a\mid S)=\mathbb E[R(A,S)\nabla_\theta \pi^\theta(a\mid S) | S]$&lt;/span&gt;   。当&lt;span class=&quot;math inline&quot;&gt;$R(A,S)=1$&lt;/span&gt;, &lt;div class=&quot;math inline&quot;&gt;$$\mathbb E[\nabla_\theta \pi^\theta(a\mid S)|S]=\nabla_\theta \mathbb E[1 \mid S] =0$$&lt;/div&gt;&lt;br /&gt;
-这里&lt;span class=&quot;math inline&quot;&gt;$S=s$&lt;/span&gt; 的概率不假设和&lt;span class=&quot;math inline&quot;&gt;$\theta$&lt;/span&gt; 无关。但即使有关，也不影响它&lt;strong&gt;不是&lt;/strong&gt;要求梯度的对象的一部分。 &lt;a href=&quot;#fnref1&quot; class=&quot;footnote-backref&quot;&gt;↩︎&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;/section&gt;
 </content>
   </entry>
   <entry>
@@ -476,49 +530,6 @@ The ratio is &lt;span class=&quot;math inline&quot;&gt;$\frac{p}{1 - p}$&lt;/spa
 if both in the form exp, then &lt;span class=&quot;math inline&quot;&gt;$\log p/(1-p) = \log (exp (\cdot)) = \cdot$&lt;/span&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;/Pasted image 20261002204030.png&quot;&gt;&lt;img class=&quot;bodyimg&quot; src=&quot;/Pasted image 20261002204030.png&quot;&gt;&lt;/a&gt;&lt;br /&gt;
 不太明白：求出来likelihood ，但是不知道参数是什么。用MLE 来计算吗？&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
-    <id>https://dbdo00.github.io/journals/2026_11_20.html</id>
-    <link type="text/html" href="https://dbdo00.github.io/journals/2026_11_20.html" />
-    <title>2026_11_20</title>
-    <published>2026-11-20T06:23:07Z</published>
-    <updated>2026-11-23T06:27:19Z</updated>
-    <content type="html">&lt;ul&gt;
-&lt;li&gt;&lt;span class=&quot;org-task task-done&quot;&gt;&lt;span class=&quot;task-status&quot;&gt;DONE&lt;/span&gt; &lt;span class=&quot;task-title&quot;&gt;see the folder&lt;/span&gt;&lt;/span&gt;&lt;details class=&quot;task-logbook&quot;&gt;&lt;summary&gt;⏱ 1h 7m · 1 entry&lt;/summary&gt;&lt;ul class=&quot;logbook-rows&quot;&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-20 Fri 13:15:19&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-20 Fri 14:23:04&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;1h 7m 45s&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/li&gt;
-&lt;li&gt;&lt;span class=&quot;org-task task-done&quot;&gt;&lt;span class=&quot;task-status&quot;&gt;DONE&lt;/span&gt; &lt;span class=&quot;task-title&quot;&gt;&lt;code&gt;evaluate&lt;/code&gt;&lt;/span&gt;&lt;/span&gt;&lt;details class=&quot;task-logbook&quot;&gt;&lt;summary&gt;⏱ 20m · 2 entries&lt;/summary&gt;&lt;ul class=&quot;logbook-rows&quot;&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-20 Fri 22:58:23&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-20 Fri 23:18:47&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;20m 24s&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-20 Fri 23:18:50&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-20 Fri 23:18:51&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;1s&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/li&gt;
-&lt;li&gt;&lt;span class=&quot;org-task task-todo&quot;&gt;&lt;span class=&quot;task-status&quot;&gt;TODO&lt;/span&gt; &lt;span class=&quot;task-title&quot;&gt;network&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
-&lt;li&gt;&lt;span class=&quot;org-task task-todo&quot;&gt;&lt;span class=&quot;task-status&quot;&gt;TODO&lt;/span&gt; &lt;span class=&quot;task-title&quot;&gt;ucb bound for linucb&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
-&lt;li&gt;&lt;span class=&quot;org-task task-done&quot;&gt;&lt;span class=&quot;task-status&quot;&gt;DONE&lt;/span&gt; &lt;span class=&quot;task-title&quot;&gt;run once something about image&lt;/span&gt;&lt;/span&gt;&lt;details class=&quot;task-logbook&quot;&gt;&lt;summary&gt;⏱ 22m · 3 entries&lt;/summary&gt;&lt;ul class=&quot;logbook-rows&quot;&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-20 Fri 14:59:48&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-20 Fri 15:22:40&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;22m 52s&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-20 Fri 16:21:35&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-20 Fri 16:21:37&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;2s&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-20 Fri 16:21:39&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-20 Fri 16:21:39&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;0s&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/li&gt;
-&lt;li&gt;TIL you can change hyper-parameters.&lt;/li&gt;
-&lt;/ul&gt;
-</content>
-  </entry>
-  <entry>
-    <id>https://dbdo00.github.io/journals/2026_11_19.html</id>
-    <link type="text/html" href="https://dbdo00.github.io/journals/2026_11_19.html" />
-    <title>2026_11_19</title>
-    <published>2026-11-19T13:49:01Z</published>
-    <updated>2026-11-19T17:09:48Z</updated>
-    <content type="html">&lt;ul&gt;
-&lt;li&gt;&lt;span class=&quot;org-task task-done&quot;&gt;&lt;span class=&quot;task-status&quot;&gt;DONE&lt;/span&gt; &lt;span class=&quot;task-title&quot;&gt;compare baseline &amp;amp; my solver. understand by manually getting the code to work&lt;/span&gt;&lt;/span&gt;&lt;details class=&quot;task-logbook&quot;&gt;&lt;summary&gt;⏱ 55m · 2 entries&lt;/summary&gt;&lt;ul class=&quot;logbook-rows&quot;&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-19 Thu 20:52:57&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-19 Thu 21:48:50&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;55m 53s&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;logbook-row&quot;&gt;&lt;span class=&quot;clock-start&quot;&gt;2026-11-19 Thu 21:48:54&lt;/span&gt;&lt;span class=&quot;clock-arrow&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;clock-end&quot;&gt;2026-11-19 Thu 21:48:55&lt;/span&gt;&lt;span class=&quot;clock-dur&quot;&gt;1s&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;ul&gt;
-&lt;li&gt;will need to establish a better way to evaluate baseline and improved greedy method.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;/li&gt;
-&lt;/ul&gt;
-</content>
-  </entry>
-  <entry>
-    <id>https://dbdo00.github.io/journals/2026_11_18.html</id>
-    <link type="text/html" href="https://dbdo00.github.io/journals/2026_11_18.html" />
-    <title>2026_11_18</title>
-    <published>2026-11-17T16:10:57Z</published>
-    <updated>2026-11-18T14:21:42Z</updated>
-    <content type="html">&lt;ul&gt;
-&lt;li&gt;today i read about the red eye and blue eye puzzle. the invalid reasoning might be: the assumption requires the condition that  the blue eyed person does not see other blue eyed people. so seems the induction step cannot be completed&lt;/li&gt;
-&lt;li&gt;&lt;/li&gt;
-&lt;/ul&gt;
 </content>
   </entry>
 </feed>

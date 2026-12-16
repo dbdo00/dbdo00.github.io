@@ -7,7 +7,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://dbdo00.github.io" />
   <meta property="article:modified_time" content="" />
-  <meta property="article:tag" content="policy gradient" />
+  <meta property="article:tag" content="gradient policy" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
     MathJax = {
@@ -28,7 +28,7 @@
   <link rel="alternate" type="application/atom+xml" title="Atom" href="/atom.xml" />
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗿</text></svg>">
-  <title>Policy Gradient - dbdo's notes</title>
+  <title>Gradient Policy - dbdo's notes</title>
 </head>
 
 <body>
@@ -38,14 +38,14 @@
       <a href="/">dbdo00.github.io</a> /
       <pagefind-modal-trigger class="search"></pagefind-modal-trigger>
     </div>
-    <h1 class="title">Policy Gradient</h1>
+    <h1 class="title">Gradient Policy</h1>
     <!-- digital ocean spaces has some sort of horrific cloudflare
        shit enabled that automatically hides email addresses, and it detects
        mastodon account names as an email address, so I have to put this utter
        bullshit here -->
     <!--email_off-->
-    <div class="time"><em>last updated: Dec 13, 2026</em></div>
-    <p>Policy gradient 中，我们直接参数化policy <span class="math inline">$\pi_\theta(a|s)$</span>  , 然后优化它。</p>
+    <div class="time"><em>last updated: Dec 16, 2026</em></div>
+    <p>gradient Policy 中，我们直接参数化policy <span class="math inline">$\pi_\theta(a|s)$</span>  , 然后优化它。</p>
 <p>目标是<span class="math inline">$\mathbb E^{\pi_\theta}[G_\tau ]$</span> 这里的<span class="math inline">$\tau$</span> 是整个<strong>轨迹</strong>，不是到某一步的收益。</p>
 <p>通过 log trick ， 我们可以改写<span class="math inline">$\mathbb E[G_\tau]$</span> 为每一步动作 <span class="math inline">$\pi_\theta(a_t \mid s_t)$</span>  的期望，而不是<span class="math inline">$P^{\pi_\theta}(\tau)$</span> （整条轨迹的概率）的，后者需要整条轨迹不好算.<br />
 <span class="math inline">$P(\tau)$</span> 是一个关于整条轨迹的概率 ，这个轨迹可以分成很多步 <span class="math inline">$S_0,\ A_1, S_2, A_{T-1 } \ldots S_T$</span>.<br />
@@ -69,9 +69,11 @@
 <p><span class="math inline">$E[\nabla_\theta \log \pi_\theta(A \mid S) \mid \theta, S=s] =\sum_a \nabla_\theta \log \pi_\theta(A=a|s) \pi_\theta(A\mid s) =\sum \nabla_\theta  \pi_\theta(A\mid s)=\nabla_\theta\sum\pi_\theta(A\mid s)=\nabla_\theta 1=0$</span></p>
 <p>所以<br />
 <div class="math inline">$$\mathbb E[\nabla_\theta \log \pi_\theta(A, S) \mid \theta]=0$$</div><br />
-所以可以从<span class="math inline">$\nabla_\theta \mathbb E[G_\tau]$</span> 中减去任意的 <span class="math inline">$E[\nabla_\theta \log \pi_\theta(A, S) B(S)]$</span> ，而不改变期望值 。</p>
+所以可以从<span class="math inline">$\nabla_\theta \mathbb E[\nabla_\theta log \pi_\theta(A,S)]$</span> 中减去任意的 <span class="math inline">$E[\nabla_\theta \log \pi_\theta(A, S) B(S)]$</span> ，而不改变期望值 。</p>
 <p>这里的<span class="math inline">$P(S=s)$</span> <strong>不是求梯度的对象的一部分</strong> 。（大概是构成概率的权重）。<br />
 <div class="math inline">$$\nabla_\theta \mathbb E[ \log \pi_\theta(A, S) \mid \theta]=0$$</div>也等于0是因为policy gradient theorem.</p>
+<h3 id="softmax-policy">softmax policy</h3>
+<p><div class="math inline">$$\pi_i(a,s)= \frac{e^{z_k}}{\sum^n_j e^{z_j}}$$</div> <span class="math inline">$\frac{\partial f}{\partial x}$</span></p>
 <hr class="footnotes-sep" />
 <section class="footnotes">
 <ol class="footnotes-list">
