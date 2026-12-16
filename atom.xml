@@ -3,7 +3,7 @@
   <title>dbdo notes</title>
   <id>https://dbdo00.github.io/</id>
   <link href="https://dbdo00.github.io/atom.xml" rel="self" />
-  <updated>2026-12-16T05:31:50.169011Z</updated>
+  <updated>2026-12-16T05:32:12.125856Z</updated>
   <generator uri="https://github.com/llimllib/obsidian_notes/" version="1.0">
     Obsidian Notes
   </generator>
@@ -13,7 +13,7 @@
     <link type="text/html" href="https://dbdo00.github.io/Value_iteration.html" />
     <title>Value iteration</title>
     <published>2026-12-16T05:24:29Z</published>
-    <updated>2026-12-16T05:25:25Z</updated>
+    <updated>2026-12-16T05:31:53Z</updated>
     <content type="html">&lt;p&gt;&lt;strong&gt;Policy operator:&lt;/strong&gt; the action is fixed in advance by &lt;span class=&quot;math inline&quot;&gt;$\hat\pi$&lt;/span&gt;.&lt;/p&gt;
 &lt;div class=&quot;math block&quot;&gt;
 $$(T_{\hat\pi}v)(s) = r_{s\hat\pi(s)} + \gamma\sum_{s&#x27;\in S} p_{s\hat\pi(s)s&#x27;}\,v(s&#x27;)$$
@@ -22,7 +22,7 @@ $$(T_{\hat\pi}v)(s) = r_{s\hat\pi(s)} + \gamma\sum_{s&#x27;\in S} p_{s\hat\pi(s)
 &lt;div class=&quot;math block&quot;&gt;
 $$(Tv)(s) = \max_{a\in A}\Big(r_{sa} + \gamma\sum_{s&#x27;\in S} p_{sas&#x27;}\,v(s&#x27;)\Big)$$
 &lt;/div&gt;
-&lt;p&gt;后者是non-linear 的。 如果牵着是对&lt;span class=&quot;math inline&quot;&gt;$v$&lt;/span&gt; 的一步贪婪，那么 &lt;span class=&quot;math inline&quot;&gt;$T_{\hat \pi}s(s) =Tv(s)$&lt;/span&gt;.&lt;/p&gt;
+&lt;p&gt;后者是non-linear 的。 如果前者是对&lt;span class=&quot;math inline&quot;&gt;$v$&lt;/span&gt; 的一步贪婪，那么 &lt;span class=&quot;math inline&quot;&gt;$T_{\hat \pi}s(s) =Tv(s)$&lt;/span&gt;. 但是对另一个&lt;span class=&quot;math inline&quot;&gt;$v$&lt;/span&gt;, 不一定相等！&lt;/p&gt;
 </content>
   </entry>
   <entry>
