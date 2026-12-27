@@ -3,11 +3,27 @@
   <title>dbdo notes</title>
   <id>https://dbdo00.github.io/</id>
   <link href="https://dbdo00.github.io/atom.xml" rel="self" />
-  <updated>2026-12-25T16:51:20.92742Z</updated>
+  <updated>2026-12-27T13:28:18.865508Z</updated>
   <generator uri="https://github.com/llimllib/obsidian_notes/" version="1.0">
     Obsidian Notes
   </generator>
   <author><name>dbdo</name></author>
+  <entry>
+    <id>https://dbdo00.github.io/journals/2026_12_27.html</id>
+    <link type="text/html" href="https://dbdo00.github.io/journals/2026_12_27.html" />
+    <title>2026_12_27</title>
+    <published>2026-12-27T13:28:04Z</published>
+    <updated>2026-12-27T13:28:04Z</updated>
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;COS via S3 DSK
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://cloud.tencent.com/document/product/436/37421&quot; class=&quot;external-link&quot;&gt;https://cloud.tencent.com/document/product/436/37421&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://cloud.tencent.com/document/product/436/41284?from=console_document_search&quot; class=&quot;external-link&quot;&gt;https://cloud.tencent.com/document/product/436/41284?from=console_document_search&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+  </entry>
   <entry>
     <id>https://dbdo00.github.io/jouissance.html</id>
     <link type="text/html" href="https://dbdo00.github.io/jouissance.html" />
@@ -398,37 +414,6 @@ sklearn 包中，&lt;code&gt;bin_seeding=False&lt;/code&gt; 每个数据点都�
 &lt;p&gt;&lt;span class=&quot;math inline&quot;&gt;$\mu_j^{\rm updated}  =\frac{1}{\hat N_j} \sum_i \gamma_{ij} x_i$&lt;/span&gt;&lt;br /&gt;
 &lt;span class=&quot;math inline&quot;&gt;$(\sigma^2_j)^{\rm new} =\frac{1}{\hat N_j} \sum_i \gamma_{ij} (x - \mu_j^{\rm updated})^2$&lt;/span&gt;&lt;br /&gt;
 &lt;span class=&quot;math inline&quot;&gt;$\pi_j^{\rm updated}=\hat N_j/N$&lt;/span&gt;&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
-    <id>https://dbdo00.github.io/PCA.html</id>
-    <link type="text/html" href="https://dbdo00.github.io/PCA.html" />
-    <title>PCA</title>
-    <published>2026-12-09T15:52:08Z</published>
-    <updated>2026-12-10T10:31:25Z</updated>
-    <content type="html">&lt;p&gt;第一步是 每个特征减去&lt;em&gt;该特征的平均值&lt;/em&gt;。&lt;br /&gt;
-样本矩阵的每一行是样本（不同特征的值）。&lt;br /&gt;
-对应地，每一列是，对同一个特征，每个样本的值。&lt;/p&gt;
-&lt;p&gt;例如，两个观察到样本是&lt;br /&gt;
-&lt;div class=&quot;math inline&quot;&gt;$$x_1 = [13,\ 21]^\top, x_2 = [11,\ 23]^\top$$&lt;/div&gt;&lt;br /&gt;
-那么&lt;span class=&quot;math inline&quot;&gt;$\bar x = \frac{1}{2} ([13,\ 21]^\top + [11,\ 23]^\top)=[12,\  22]^\top$&lt;/span&gt;.&lt;br /&gt;
-&lt;span class=&quot;math inline&quot;&gt;$\bar x$&lt;/span&gt; 等于 [第一个特征的平均，第二个特征的平均值]。&lt;/p&gt;
-&lt;p&gt;对每个样本中的特征，减去该特征的平均值 &lt;div class=&quot;math inline&quot;&gt;$$\bar x_1 =[13 -12,\ 21 -22]^\top = [1,\ -1]^\top$$&lt;/div&gt;&lt;div class=&quot;math inline&quot;&gt;$$\bar x_2 = [11,\ 23]^\top - [12, 22]^\top =[-1, 1]^\top$$&lt;/div&gt;&lt;br /&gt;
-然后对PC1, ..PCk 投影&lt;span class=&quot;math inline&quot;&gt;$\bar x_1$&lt;/span&gt; 和&lt;span class=&quot;math inline&quot;&gt;$\bar x_2$&lt;/span&gt; . 最后再加上&lt;span class=&quot;math inline&quot;&gt;$\bar x$&lt;/span&gt; 就是&lt;em&gt;重建&lt;/em&gt; 的&lt;span class=&quot;math inline&quot;&gt;$\hat x_1$&lt;/span&gt; 和&lt;span class=&quot;math inline&quot;&gt;$\hat x_2$&lt;/span&gt; .&lt;/p&gt;
-&lt;p&gt;SVD. pca 可以对一个样本数据中心化，再投影以后加上平均来重建。&lt;br /&gt;
-这样会有一个最小化的误差。&lt;br /&gt;
-另一种做法是对一个矩阵&lt;span class=&quot;math inline&quot;&gt;$X\in \mathbb R^{m\times n}$&lt;/span&gt; 找到&lt;span class=&quot;math inline&quot;&gt;$X_r \in \mathbb R^{m\times r}$&lt;/span&gt;  ，&lt;span class=&quot;math inline&quot;&gt;$r &lt; n$&lt;/span&gt;,  使得 &lt;span class=&quot;math inline&quot;&gt;$\|X- X_r\|_F^2$&lt;/span&gt; 最小（减法中后者缺的列补成0， &lt;span class=&quot;math inline&quot;&gt;$\|\|_F^2$&lt;/span&gt; 是矩阵每一个entry 平方的和）。&lt;br /&gt;
-SVD分解能把&lt;span class=&quot;math inline&quot;&gt;$X$&lt;/span&gt; 写成&lt;span class=&quot;math inline&quot;&gt;$X=UDV^\top$&lt;/span&gt; 其中&lt;span class=&quot;math inline&quot;&gt;$U^\top U=I$&lt;/span&gt; , 而&lt;span class=&quot;math inline&quot;&gt;$D$&lt;/span&gt; 是对角矩阵。&lt;br /&gt;
-所以&lt;span class=&quot;math inline&quot;&gt;$X^\top X = VD^\top U^\top U D V^\top= VD^2 V^\top$&lt;/span&gt; .&lt;br /&gt;
-这里&lt;span class=&quot;math inline&quot;&gt;$D^2$&lt;/span&gt; 依然是一个对角矩阵。&lt;br /&gt;
-&lt;span class=&quot;math inline&quot;&gt;$S= \frac{1}{n} X^\top X$&lt;/span&gt;.&lt;br /&gt;
-所以 &lt;span class=&quot;math inline&quot;&gt;$X^\top X$&lt;/span&gt; 和PCA 中的&lt;span class=&quot;math inline&quot;&gt;$S$&lt;/span&gt; 差一个&lt;span class=&quot;math inline&quot;&gt;$1/n$&lt;/span&gt;.&lt;/p&gt;
-&lt;p&gt;假设 &lt;span class=&quot;math inline&quot;&gt;$\lambda_j$&lt;/span&gt; 是&lt;span class=&quot;math inline&quot;&gt;$S$&lt;/span&gt; 的从大到小第&lt;span class=&quot;math inline&quot;&gt;$j$&lt;/span&gt; 个特征值。&lt;br /&gt;
-&lt;span class=&quot;math inline&quot;&gt;$X^\top X$&lt;/span&gt; 从大到小的特征值是&lt;span class=&quot;math inline&quot;&gt;$s_1^2,\ldots, s_d^2$&lt;/span&gt; 的话，&lt;span class=&quot;math inline&quot;&gt;$s_j^2 = n \lambda_j$&lt;/span&gt;.&lt;br /&gt;
-(因为&lt;span class=&quot;math inline&quot;&gt;$S= \frac{1}{n} X^\top X$&lt;/span&gt;. )&lt;br /&gt;
-Eckart–Young theorem 说让&lt;span class=&quot;math inline&quot;&gt;$\|X- X_r\|_F^2$&lt;/span&gt; 的最小值是&lt;span class=&quot;math inline&quot;&gt;$\sum_{j&gt;k} s^2_j$&lt;/span&gt;  。所以&lt;span class=&quot;math inline&quot;&gt;$\sum_{j&gt;k}\lambda^2_j$&lt;/span&gt; 是&lt;span class=&quot;math inline&quot;&gt;$\sum_{j&gt;k} s^2_j$&lt;/span&gt;  &lt;strong&gt;平均到n个样本&lt;/strong&gt;。&lt;/p&gt;
-&lt;p&gt;如果计算EVR 可以用&lt;span class=&quot;math inline&quot;&gt;$(\lambda_1 + \ldots + \lambda_r)/(\sum \lambda_j)$&lt;/span&gt;.  这个比率和用&lt;span class=&quot;math inline&quot;&gt;$s_j^2$&lt;/span&gt; 计算是一样的。&lt;/p&gt;
-&lt;p&gt;注意&lt;span class=&quot;math inline&quot;&gt;$X^\top X$&lt;/span&gt; 是&lt;span class=&quot;math inline&quot;&gt;$D^2$&lt;/span&gt; 对角线上的&lt;span class=&quot;math inline&quot;&gt;$s_j^2$&lt;/span&gt;,  不是&lt;span class=&quot;math inline&quot;&gt;$D$&lt;/span&gt; 的对角线上的&lt;span class=&quot;math inline&quot;&gt;$s_j$&lt;/span&gt;.&lt;/p&gt;
 </content>
   </entry>
 </feed>
